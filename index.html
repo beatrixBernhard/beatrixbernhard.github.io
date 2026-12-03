@@ -308,7 +308,7 @@ render();
 const books=[
  {n:"Cuaderno 1",t:"La carta de queja",s:"Expresión escrita",p:["Estructura y frases clave para la carta","Vocabulario y gramática de la queja","Modelos y ejercicios con soluciones"],u:"https://go.hotmart.com/I108733781M"},
  {n:"Cuaderno 2",t:"Sprachbausteine",s:"Gramática y vocabulario",p:["12 textos como en el examen","120 huecos de los dos tipos","Cada solución explicada con la regla"],u:"https://go.hotmart.com/C108745380D"},
- {n:"Cuaderno 3",t:"Leseverstehen",s:"Comprensión lectora",p:["Las 3 partes de la comprensión lectora","14 pruebas de entrenamiento, 90 preguntas","Sinónimos, paráfrasis y trampas típicas"],u:""}
+ {n:"Cuaderno 3",t:"Leseverstehen",s:"Comprensión lectora",p:["Las 3 partes de la comprensión lectora","14 pruebas de entrenamiento, 90 preguntas","Sinónimos, paráfrasis y trampas típicas"],u:"https://go.hotmart.com/C108762314T"}
 ];
 document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Alemán B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.u?`<a class="btn b1" href="${esc(b.u)}">Ver en Hotmart</a>`:`<span class="soon">Disponible muy pronto</span>`}</div></article>`).join('');
 

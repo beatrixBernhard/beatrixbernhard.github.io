@@ -196,7 +196,11 @@ $$('.rec-box').forEach(box=>{
  btn.onclick=async()=>{
   if(mr&&mr.state==='recording'){mr.stop();return;}
   if(!navigator.mediaDevices||!window.MediaRecorder){st.className='status warn';st.textContent='Tu navegador no permite grabar. Prueba con Chrome, Edge o Safari actualizados.';return;}
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){st.className='status warn';st.textContent='No se ha podido usar el micrófono. Revisa el permiso del navegador.';return;}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){st.className='status warn';const n=e&&e.name;
+   st.innerHTML=(window.top!==window.self)?'Estás viendo la página dentro de otra web y ahí el micrófono está bloqueado. <a href="https://beatrixbernhard.github.io/ejercicios/sprechen-b2.html" target="_blank" rel="noopener">Ábrela aquí directamente</a>.'
+   :n==='NotFoundError'?'No se ha encontrado ningún micrófono. Conecta uno o usa el móvil.'
+   :n==='NotReadableError'?'El micrófono está ocupado por otra aplicación (Zoom, WhatsApp…). Ciérrala y vuelve a intentarlo.'
+   :'El navegador no tiene permiso para usar el micrófono. Pulsa el icono a la izquierda de la dirección web, pon «Micrófono: Permitir» y recarga la página. En Mac revisa también Ajustes del Sistema › Privacidad y seguridad › Micrófono.';return;}
   chunks=[];txt='';out.innerHTML='';st.textContent='';mr=new MediaRecorder(stream);
   mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   mr.onstop=()=>{clearInterval(iv);stream.getTracks().forEach(t=>t.stop());if(rec){try{rec.onend=null;rec.stop();}catch(e){}}

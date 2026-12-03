@@ -103,6 +103,8 @@ nav a.l:hover{color:var(--or2)}
 .book:nth-child(2) .cover{background:#d9560f}
 .book:nth-child(3) .cover{background:#1f1a17}
 .book:nth-child(4) .cover{background:#2b4a6f}
+.book:nth-child(5) .cover{background:#6b6259}
+.book .pr{margin:0 0 14px;color:var(--soft)}.book .pr b{font-size:22px;color:var(--ink,#1f1a17)}
 #books{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:700px){#books{grid-template-columns:minmax(0,1fr)}}
 .book .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
@@ -303,12 +305,13 @@ qb.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||done[cur
 render();
 
 const books=[
- {n:"Heft 1",t:"Der Beschwerdebrief",s:"Schriftlicher Ausdruck",p:["Aufbau und Redemittel für den Brief","Wortschatz und Grammatik der Beschwerde","Musterbriefe und Übungen mit Lösungen"],u:"https://go.hotmart.com/I108733781M"},
- {n:"Heft 2",t:"Sprachbausteine",s:"Grammatik und Wortschatz",p:["12 prüfungsnahe Texte","120 Lücken beider Aufgabentypen","Jede Lösung mit Regel erklärt (auf Spanisch)"],u:"https://go.hotmart.com/C108745380D"},
- {n:"Heft 3",t:"Leseverstehen",s:"Leseverstehen",p:["Alle 3 Teile des Leseverstehens","14 Trainingseinheiten, 90 Aufgaben","Synonyme, Paraphrasen und typische Fallen"],u:"https://go.hotmart.com/C108762314T"},
- {n:"Heft 4",t:"Hörverstehen",s:"Hörverstehen",p:["6 komplette Prüfungen mit 18 Audios","Anweisungen und Lesezeit wie in der Prüfung","120 Aufgaben, Transkripte und Übersetzung"],u:"https://go.hotmart.com/E108781341P?dp=1"}
+ {n:"Heft 1",t:"Der Beschwerdebrief",s:"Schriftlicher Ausdruck",p:["Aufbau und Redemittel für den Brief","Wortschatz und Grammatik der Beschwerde","Musterbriefe und Übungen mit Lösungen"],u:"https://go.hotmart.com/I108733781M",pr:"15"},
+ {n:"Heft 2",t:"Sprachbausteine",s:"Grammatik und Wortschatz",p:["12 prüfungsnahe Texte","120 Lücken beider Aufgabentypen","Jede Lösung mit Regel erklärt (auf Spanisch)"],u:"https://go.hotmart.com/C108745380D",pr:"15"},
+ {n:"Heft 3",t:"Leseverstehen",s:"Leseverstehen",p:["Alle 3 Teile des Leseverstehens","14 Trainingseinheiten, 90 Aufgaben","Synonyme, Paraphrasen und typische Fallen"],u:"https://go.hotmart.com/C108762314T",pr:"15"},
+ {n:"Heft 4",t:"Hörverstehen",s:"Hörverstehen",p:["6 komplette Prüfungen mit 18 Audios","Anweisungen und Lesezeit wie in der Prüfung","120 Aufgaben, Transkripte und Übersetzung"],u:"https://go.hotmart.com/E108781341P?dp=1",pr:"20"},
+ {n:"Heft 5",t:"Sprechen",s:"Mündlicher Ausdruck",p:["Die Teile der mündlichen Prüfung","Redemittel zum Präsentieren, Diskutieren und Planen","Beispiele und Strategien"]}
 ];
-document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Deutsch B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.u?`<a class="btn b1" href="${esc(b.u)}">Auf Hotmart ansehen</a>`:`<span class="soon">Bald erhältlich</span>`}</div></article>`).join('');
+document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Deutsch B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> zzgl. MwSt.</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Auf Hotmart ansehen</a>`:`<span class="soon">Bald erhältlich</span>`}</div></article>`).join('');
 
 const offer=[
  {t:'Deutsch von null (A1 und A2)',d:'Aussprache, nützliche Sätze und Grundgrammatik Schritt für Schritt – auch mit Erklärungen auf Spanisch.'},

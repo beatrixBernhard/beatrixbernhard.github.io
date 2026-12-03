@@ -107,7 +107,8 @@ nav a.l:hover{color:var(--or2)}
 .book:nth-child(3) .cover{background:#1f1a17}
 .book:nth-child(4) .cover{background:#2b4a6f}
 .book:nth-child(5) .cover{background:#6b6259}
-.book .pr{margin:0 0 14px;color:var(--soft)}.book .pr b{font-size:22px;color:var(--ink,#1f1a17)}
+.book .ej{margin-top:12px;font-weight:700;color:var(--or2)}
+.book .pr{margin:auto 0 14px;color:var(--soft)}.book .pr+.btn{margin-top:0}.book .pr b{font-size:22px;color:var(--ink,#1f1a17)}
 #books{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:700px){#books{grid-template-columns:minmax(0,1fr)}}
 .book .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
@@ -315,10 +316,10 @@ const books=[
  {n:"Cuaderno 1",t:"La carta de queja",s:"Expresión escrita",p:["Estructura y frases clave para la carta","Vocabulario y gramática de la queja","Modelos y ejercicios con soluciones"],u:"https://go.hotmart.com/I108733781M",pr:"15"},
  {n:"Cuaderno 2",t:"Sprachbausteine",s:"Gramática y vocabulario",p:["12 textos como en el examen","120 huecos de los dos tipos","Cada solución explicada con la regla"],u:"https://go.hotmart.com/C108745380D",pr:"15"},
  {n:"Cuaderno 3",t:"Leseverstehen",s:"Comprensión lectora",p:["Las 3 partes de la comprensión lectora","14 pruebas de entrenamiento, 90 preguntas","Sinónimos, paráfrasis y trampas típicas"],u:"https://go.hotmart.com/C108762314T",pr:"15"},
- {n:"Cuaderno 4",t:"Hörverstehen",s:"Comprensión auditiva",p:["6 exámenes completos con 18 audios","Instrucciones y tiempo de lectura como en el examen","120 preguntas, transcripción y traducción"],u:"https://go.hotmart.com/E108781341P?dp=1",pr:"20"},
+ {n:"Cuaderno 4",t:"Hörverstehen",s:"Comprensión auditiva",p:["6 exámenes completos con 18 audios","Instrucciones y tiempo de lectura como en el examen","120 preguntas, transcripción y traducción"],u:"https://go.hotmart.com/E108781341P?dp=1",pr:"20",ej:"ejercicios/hoerverstehen-b2.html"},
  {n:"Cuaderno 5",t:"Sprechen",s:"Expresión oral",p:["Las partes de la prueba oral","Frases útiles para presentar, discutir y planificar","Modelos y estrategias"]}
 ];
-document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Alemán B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> + IVA</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Ver en Hotmart</a>`:`<span class="soon">Disponible muy pronto</span>`}</div></article>`).join('');
+document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Alemán B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> + IVA</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Ver en Hotmart</a>${b.ej?`<a class="ej" href="${esc(b.ej)}">▶ Prueba un ejercicio gratis</a>`:''}`:`<span class="soon">Disponible muy pronto</span>`}</div></article>`).join('');
 
 const offer=[
  {t:'Alemán desde cero (A1 y A2)',d:'Empiezas sin saber nada: pronunciación, frases útiles y la gramática básica explicada en español, paso a paso.'},

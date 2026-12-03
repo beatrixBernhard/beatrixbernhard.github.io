@@ -102,6 +102,9 @@ nav a.l:hover{color:var(--or2)}
 .cover h3{font-size:26px;margin-top:6px}
 .book:nth-child(2) .cover{background:#d9560f}
 .book:nth-child(3) .cover{background:#1f1a17}
+.book:nth-child(4) .cover{background:#2b4a6f}
+#books{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){#books{grid-template-columns:minmax(0,1fr)}}
 .book .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .book ul{margin:0 0 18px;padding-left:20px;color:var(--soft)}
 .book .btn{margin-top:auto;align-self:flex-start}
@@ -302,7 +305,8 @@ render();
 const books=[
  {n:"Heft 1",t:"Der Beschwerdebrief",s:"Schriftlicher Ausdruck",p:["Aufbau und Redemittel für den Brief","Wortschatz und Grammatik der Beschwerde","Musterbriefe und Übungen mit Lösungen"],u:"https://go.hotmart.com/I108733781M"},
  {n:"Heft 2",t:"Sprachbausteine",s:"Grammatik und Wortschatz",p:["12 prüfungsnahe Texte","120 Lücken beider Aufgabentypen","Jede Lösung mit Regel erklärt (auf Spanisch)"],u:"https://go.hotmart.com/C108745380D"},
- {n:"Heft 3",t:"Leseverstehen",s:"Leseverstehen",p:["Alle 3 Teile des Leseverstehens","14 Trainingseinheiten, 90 Aufgaben","Synonyme, Paraphrasen und typische Fallen"],u:"https://go.hotmart.com/C108762314T"}
+ {n:"Heft 3",t:"Leseverstehen",s:"Leseverstehen",p:["Alle 3 Teile des Leseverstehens","14 Trainingseinheiten, 90 Aufgaben","Synonyme, Paraphrasen und typische Fallen"],u:"https://go.hotmart.com/C108762314T"},
+ {n:"Heft 4",t:"Hörverstehen",s:"Hörverstehen",p:["6 komplette Prüfungen mit 18 Audios","Anweisungen und Lesezeit wie in der Prüfung","120 Aufgaben, Transkripte und Übersetzung"],u:"https://go.hotmart.com/E108781341P?dp=1"}
 ];
 document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Deutsch B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.u?`<a class="btn b1" href="${esc(b.u)}">Auf Hotmart ansehen</a>`:`<span class="soon">Bald erhältlich</span>`}</div></article>`).join('');
 

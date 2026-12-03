@@ -21,7 +21,7 @@
 {"@type":"Question","name":"¿Preparas el examen fide de Suiza?","acceptedAnswer":{"@type":"Answer","text":"Sí. Beatrix ha preparado a alumnos hispanohablantes para el examen fide, que se pide en Suiza para el permiso de residencia y la nacionalidad."}},
 {"@type":"Question","name":"Vivo en Alemania o Austria, ¿puedo dar clases de alemán online contigo?","acceptedAnswer":{"@type":"Answer","text":"Sí. Las clases son individuales por Zoom, así que se pueden hacer desde Alemania, Austria, Suiza, España o cualquier país."}},
 {"@type":"Question","name":"¿En qué idioma se explica?","acceptedAnswer":{"@type":"Answer","text":"Las explicaciones pueden ser en español y la práctica es en alemán. Beatrix es alemana nativa y vive en España."}},
-{"@type":"Question","name":"¿Qué son los cuadernos B2 de Passwordlearn?","acceptedAnswer":{"@type":"Answer","text":"Cuadernos en PDF de entrenamiento para el examen B2 de alemán: carta de queja, Sprachbausteine y comprensión lectora, con todas las soluciones explicadas en español."}}
+{"@type":"Question","name":"¿Qué son los cuadernos B2 de Passwordlearn?","acceptedAnswer":{"@type":"Answer","text":"Cuadernos en PDF de entrenamiento para el examen B2 de alemán: carta de queja, Sprachbausteine, comprensión lectora y comprensión auditiva con audios, con todas las soluciones explicadas en español."}}
 ]}]}
 </script>
 <style>
@@ -105,6 +105,9 @@ nav a.l:hover{color:var(--or2)}
 .cover h3{font-size:26px;margin-top:6px}
 .book:nth-child(2) .cover{background:#d9560f}
 .book:nth-child(3) .cover{background:#1f1a17}
+.book:nth-child(4) .cover{background:#2b4a6f}
+#books{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){#books{grid-template-columns:minmax(0,1fr)}}
 .book .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .book ul{margin:0 0 18px;padding-left:20px;color:var(--soft)}
 .book .btn{margin-top:auto;align-self:flex-start}
@@ -258,7 +261,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
   <details><summary>Vivo en Alemania o Austria, ¿puedo dar clases contigo?</summary><p>Sí. Las clases son por Zoom, así que da igual dónde vivas. Adapto la preparación al examen y al alemán de tu país.</p></details>
   <details><summary>¿Puedo cambiar o cancelar una clase?</summary><p>Sí, sin coste hasta 12 horas antes de la clase. Si cancelas más tarde o no te conectas, la clase se cobra.</p></details>
   <details><summary>¿En qué idioma se explica?</summary><p>Las explicaciones pueden ser en español y la práctica es en alemán. Soy alemana nativa y vivo en España.</p></details>
-  <details><summary>¿Qué son los cuadernos B2 de Passwordlearn?</summary><p>Cuadernos en PDF de entrenamiento para el examen B2 de alemán: carta de queja, Sprachbausteine y comprensión lectora, con todas las soluciones explicadas en español.</p></details>
+  <details><summary>¿Qué son los cuadernos B2 de Passwordlearn?</summary><p>Cuadernos en PDF de entrenamiento para el examen B2 de alemán: carta de queja, Sprachbausteine, comprensión lectora y comprensión auditiva con audios, con todas las soluciones explicadas en español.</p></details>
  </div>
 </div></section>
 
@@ -309,7 +312,8 @@ render();
 const books=[
  {n:"Cuaderno 1",t:"La carta de queja",s:"Expresión escrita",p:["Estructura y frases clave para la carta","Vocabulario y gramática de la queja","Modelos y ejercicios con soluciones"],u:"https://go.hotmart.com/I108733781M"},
  {n:"Cuaderno 2",t:"Sprachbausteine",s:"Gramática y vocabulario",p:["12 textos como en el examen","120 huecos de los dos tipos","Cada solución explicada con la regla"],u:"https://go.hotmart.com/C108745380D"},
- {n:"Cuaderno 3",t:"Leseverstehen",s:"Comprensión lectora",p:["Las 3 partes de la comprensión lectora","14 pruebas de entrenamiento, 90 preguntas","Sinónimos, paráfrasis y trampas típicas"],u:"https://go.hotmart.com/C108762314T"}
+ {n:"Cuaderno 3",t:"Leseverstehen",s:"Comprensión lectora",p:["Las 3 partes de la comprensión lectora","14 pruebas de entrenamiento, 90 preguntas","Sinónimos, paráfrasis y trampas típicas"],u:"https://go.hotmart.com/C108762314T"},
+ {n:"Cuaderno 4",t:"Hörverstehen",s:"Comprensión auditiva",p:["6 exámenes completos con 18 audios","Instrucciones y tiempo de lectura como en el examen","120 preguntas, transcripción y traducción"],u:"https://go.hotmart.com/E108781341P?dp=1"}
 ];
 document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Alemán B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.u?`<a class="btn b1" href="${esc(b.u)}">Ver en Hotmart</a>`:`<span class="soon">Disponible muy pronto</span>`}</div></article>`).join('');
 

@@ -43,6 +43,7 @@ details[open] summary{margin-bottom:8px}
 table{border-collapse:collapse;width:100%;font-size:16px}td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}td:first-child{color:var(--soft);width:34%}
 .cta{background:#1f1a17;color:#f6efe9;border-radius:18px;padding:24px;margin-top:40px}.cta h2{margin-top:0;color:#fff}.cta p{color:#e4d9d0}
 .note{color:var(--soft);font-size:15px;margin-top:36px}
+.yt{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin:12px 0 6px}.yt button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}.yt img{width:100%;height:100%;object-fit:cover;display:block}.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--or);color:#fff;font-size:34px;display:grid;place-items:center;padding-left:6px;box-sizing:border-box}.yt iframe{width:100%;height:100%;border:0}
 </style></head>
 <body>
 <nav><a href="../index.html">← Passwordlearn</a><a href="../index.html#cuadernos">Cuadernos B2</a></nav>
@@ -50,6 +51,10 @@ table{border-collapse:collapse;width:100%;font-size:16px}td{border-top:1px solid
 <h1>Prueba oral B2: simulador de la Teil 1</h1>
 <p class="lead">Practica gratis el comienzo de la prueba oral del examen de alemán B2: la presentación personal, tu exposición libre y las preguntas de tu compañero. Te grabas, te escuchas y te evalúas con los mismos 4 criterios que usan los examinadores.</p>
 
+<h2 style="margin-top:28px">Mira cómo es: simulación en vídeo</h2>
+<p class="hint">Simulación con fines didácticos, creada con IA: no es un examen real. Así empieza la prueba: entrada, documento de identidad, presentación personal y Teil 1.</p>
+<div class="yt" id="yt"><button type="button" aria-label="Reproducir el vídeo de la simulación"><img src="img/simulacion-prueba-oral-b2.jpg" alt="Simulación de la prueba oral B2: dos candidatos y una examinadora" width="1280" height="720" loading="lazy"><span class="play">▶</span></button></div>
+<p class="hint"><a href="https://youtu.be/u9R6YBeD1NM" target="_blank" rel="noopener">Ver en YouTube</a></p>
 <div class="box tip">
 <h3>Así es el examen</h3>
 <ol>
@@ -166,6 +171,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}td{border-top:1px solid
 <p class="note">Simulador creado por Beatrix Bernhard, profesora de alemán y examinadora desde 2009. Material independiente de entrenamiento: no es un examen oficial ni está avalado por ningún organismo examinador. La transcripción automática (opcional) usa el reconocimiento de voz de tu navegador; en algunos navegadores, como Chrome, el audio se procesa en los servidores del proveedor del navegador.</p>
 </main>
 <script>
+document.getElementById('yt').querySelector('button').onclick=function(){this.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/u9R6YBeD1NM?autoplay=1&rel=0" title="Simulación de la prueba oral B2" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T={

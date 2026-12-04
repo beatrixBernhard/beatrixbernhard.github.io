@@ -309,7 +309,7 @@ const books=[
  {n:"Heft 2",t:"Sprachbausteine",s:"Grammatik und Wortschatz",p:["12 prüfungsnahe Texte","120 Lücken beider Aufgabentypen","Jede Lösung mit Regel erklärt (auf Spanisch)"],u:"https://go.hotmart.com/C108745380D",pr:"15"},
  {n:"Heft 3",t:"Leseverstehen",s:"Leseverstehen",p:["Alle 3 Teile des Leseverstehens","14 Trainingseinheiten, 90 Aufgaben","Synonyme, Paraphrasen und typische Fallen"],u:"https://go.hotmart.com/C108762314T",pr:"15"},
  {n:"Heft 4",t:"Hörverstehen",s:"Hörverstehen",p:["6 komplette Prüfungen mit 18 Audios","Anweisungen und Lesezeit wie in der Prüfung","120 Aufgaben, Transkripte und Übersetzung"],u:"https://go.hotmart.com/E108781341P?dp=1",pr:"20"},
- {n:"Heft 5",t:"Sprechen",s:"Mündlicher Ausdruck",p:["Die Teile der mündlichen Prüfung","Redemittel zum Präsentieren, Diskutieren und Planen","Beispiele und Strategien"]}
+ {n:"Heft 5",t:"Sprechen",s:"Mündlicher Ausdruck",p:["Die 3 Teile der mündlichen Prüfung und schwierige Situationen","6 Prüfungen mit Modelldialogen und eine Abschlusssimulation","2 Videos mit einer Simulation der mündlichen Prüfung"],u:"https://go.hotmart.com/Y108798434I?dp=1",pr:"20"}
 ];
 document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Deutsch B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> zzgl. MwSt.</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Auf Hotmart ansehen</a>`:`<span class="soon">Bald erhältlich</span>`}</div></article>`).join('');
 

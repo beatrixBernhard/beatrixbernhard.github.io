@@ -296,8 +296,8 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const Q=[
- {tab:"Gramática",k:"Cuaderno 2 · Elige la palabra correcta",s:"Es ___ toll, wenn Sie mir bald schreiben würden.",o:{a:"wäre",b:"hätte",c:"würde"},c:"a",w:"Con «toll» necesitamos el verbo «sein» en Konjunktiv II: «Es wäre toll». «hätte» viene de «haben» y no combina con un adjetivo así, y «würde» necesitaría otro infinitivo al final («Es würde toll sein»)."},
- {tab:"Lectura",k:"Cuaderno 3 · ¿Qué titular encaja?",s:"«Die Befürchtung der Verwaltung, die Kosten würden aus dem Ruder laufen, hat sich als unbegründet erwiesen.»",o:{a:"Gesunde Klinikkost sprengt das Budget",b:"Klinik spart, indem sie Personal abbaut",c:"Die gefürchtete Kostenexplosion blieb aus"},c:"c",w:"«aus dem Ruder laufen» significa descontrolarse, y ese temor resultó infundado («unbegründet»): la explosión de costes que se temía no llegó («blieb aus»). a es la trampa: habla del mismo tema, pero dice justo lo que NO pasó. b no aparece en la frase."},
+ {tab:"Gramática (Sprachbausteine)",k:"Cuaderno 2 · Elige la palabra correcta",s:"Es ___ toll, wenn Sie mir bald schreiben würden.",o:{a:"wäre",b:"hätte",c:"würde"},c:"a",w:"Con «toll» necesitamos el verbo «sein» en Konjunktiv II: «Es wäre toll». «hätte» viene de «haben» y no combina con un adjetivo así, y «würde» necesitaría otro infinitivo al final («Es würde toll sein»)."},
+ {tab:"Lectura (Leseverstehen)",k:"Cuaderno 3 · ¿Qué titular encaja?",s:"«Die Befürchtung der Verwaltung, die Kosten würden aus dem Ruder laufen, hat sich als unbegründet erwiesen.»",o:{a:"Gesunde Klinikkost sprengt das Budget",b:"Klinik spart, indem sie Personal abbaut",c:"Die gefürchtete Kostenexplosion blieb aus"},c:"c",w:"«aus dem Ruder laufen» significa descontrolarse, y ese temor resultó infundado («unbegründet»): la explosión de costes que se temía no llegó («blieb aus»). a es la trampa: habla del mismo tema, pero dice justo lo que NO pasó. b no aparece en la frase."},
  {tab:"Paráfrasis",k:"Cuaderno 3 · ¿Qué frase significa lo mismo?",s:"«Die neue Regel stößt auf wenig Gegenliebe.»",o:{a:"Die neue Regel ist kaum bekannt.",b:"Die neue Regel ist ziemlich unbeliebt.",c:"Die neue Regel ist sehr beliebt."},c:"b",w:"«auf wenig Gegenliebe stoßen» significa tener poca aceptación. c dice lo contrario, y a confunde «poca aceptación» con «poco conocida»."}
 ];
 let cur=0;const done=Q.map(()=>null);
@@ -313,7 +313,7 @@ qb.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||done[cur
 render();
 
 const books=[
- {n:"Cuaderno 1",t:"La carta de queja",s:"Expresión escrita · Schreiben",p:["Estructura y frases clave para la carta","Vocabulario y gramática de la queja","Modelos y ejercicios con soluciones"],u:"https://go.hotmart.com/I108733781M",pr:"15"},
+ {n:"Cuaderno 1",t:"Expresión escrita",s:"Schreiben",p:["La carta de queja: estructura y frases clave","Vocabulario y gramática de la queja","Modelos y ejercicios con soluciones"],u:"https://go.hotmart.com/I108733781M",pr:"15"},
  {n:"Cuaderno 2",t:"Gramática y vocabulario",s:"Sprachbausteine",p:["12 textos como en el examen","120 huecos de los dos tipos","Cada solución explicada con la regla"],u:"https://go.hotmart.com/C108745380D",pr:"15"},
  {n:"Cuaderno 3",t:"Comprensión lectora",s:"Leseverstehen",p:["Las 3 partes de la comprensión lectora","14 pruebas de entrenamiento, 90 preguntas","Sinónimos, paráfrasis y trampas típicas"],u:"https://go.hotmart.com/C108762314T",pr:"15"},
  {n:"Cuaderno 4",t:"Comprensión auditiva",s:"Hörverstehen",p:["6 exámenes completos con 18 audios","Instrucciones y tiempo de lectura como en el examen","120 preguntas, transcripción y traducción"],u:"https://go.hotmart.com/E108781341P?dp=1",pr:"20",ej:"ejercicios/hoerverstehen-b2.html"},

@@ -104,6 +104,7 @@ nav a.l:hover{color:var(--or2)}
 .book:nth-child(4) .cover{background:#2b4a6f}
 .book:nth-child(5) .cover{background:#6b6259}
 .book:nth-child(6) .cover{background:#2f6863}
+#a1books .book .cover{background:#a83232}
 .book .pr{margin:auto 0 14px;color:var(--soft)}.book .pr+.btn{margin-top:0}.book .pr b{font-size:22px;color:var(--ink,#1f1a17)}
 #books{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1000px){#books{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -245,6 +246,12 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  <div class="grid3" id="books"></div>
 </div></section>
 
+<section class="band" id="desdecero"><div class="wrap">
+ <h2>Deutsch von Anfang an (A1): die Serie «Ankommen»</h2>
+ <p class="intro"><b>Für spanischsprachige Anfänger:</b> Marta kommt zum Arbeiten nach Deutschland. Jedes Kapitel ist eine echte Alltagssituation – das Video ist kostenlos auf YouTube, das Heft enthält Übungen, Grammatik auf Spanisch erklärt und alle Lösungen.</p>
+ <div class="grid3" id="a1books"></div>
+</div></section>
+
 <section class="band tint" id="muestra"><div class="wrap sample">
  <div>
   <h2>Testen Sie Aufgaben auf B2-Niveau</h2>
@@ -318,6 +325,9 @@ const go=()=>{const m=location.hash.match(/^#m(\d)$/);if(m&&+m[1]<Q.length){cur=
 window.addEventListener('hashchange',go);go();
 
 
+const a1books=[
+ {lv:"Deutsch A1",n:"Kapitel 1",t:"Am Flughafen",s:"Ankommen",p:["Video mit Untertiteln auf Deutsch und Spanisch","Begrüßen, sich vorstellen, das Verb sein, das Alphabet","8 Übungen und ein Quiz mit erklärten Lösungen"],u:"https://go.hotmart.com/C108807835F",pr:"5",ej:"https://youtu.be/LXabJxVGj54",ejt:"▶ Video kostenlos ansehen"}
+];
 const books=[
  {n:"Heft 1",t:"Der Beschwerdebrief",s:"Schriftlicher Ausdruck",p:["Aufbau und Redemittel für den Brief","Wortschatz und Grammatik der Beschwerde","Musterbriefe und Übungen mit Lösungen"],u:"https://go.hotmart.com/I108733781M",pr:"15",ej:"#m0"},
  {n:"Heft 2",t:"Sprachbausteine",s:"Grammatik und Wortschatz",p:["12 prüfungsnahe Texte","120 Lücken beider Aufgabentypen","Jede Lösung mit Regel erklärt (auf Spanisch)"],u:"https://go.hotmart.com/C108745380D",pr:"15",ej:"#m1"},
@@ -326,7 +336,9 @@ const books=[
  {n:"Heft 5",t:"Sprechen",s:"Mündlicher Ausdruck",p:["Die 3 Teile der mündlichen Prüfung und schwierige Situationen","6 Prüfungen mit Modelldialogen und eine Abschlusssimulation","2 Videos mit einer Simulation der mündlichen Prüfung"],u:"https://go.hotmart.com/Y108798434I?dp=1",pr:"20"},
  {n:"Heft 6",t:"Bitte um Informationen",s:"Schriftlicher Ausdruck",p:["Grammatik: indirekte Fragen, Konjunktiv II und mehr","6 Prüfungsaufgaben mit Muster-E-Mails","Vorbereitung auf die Prüfung am Computer"],u:"https://go.hotmart.com/S108806980F",pr:"15",ej:"#m4"}
 ];
-document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Deutsch B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> zzgl. MwSt.</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Auf Hotmart ansehen</a>${b.ej?`<a class="btn b2 ej" href="${esc(b.ej)}">▶ Kostenlose Probeaufgabe</a>`:''}`:`<span class="soon">Bald erhältlich</span>`}</div></article>`).join('');
+const card=b=>`<article class="book"><div class="cover"><small>${esc(b.lv||'Deutsch B2')} · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> zzgl. MwSt.</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Auf Hotmart ansehen</a>${b.ej?`<a class="btn b2 ej" href="${esc(b.ej)}">${esc(b.ejt||'▶ Kostenlose Probeaufgabe')}</a>`:''}`:`<span class="soon">Bald erhältlich</span>`}</div></article>`;
+document.getElementById('books').innerHTML=books.map(card).join('');
+document.getElementById('a1books').innerHTML=a1books.map(card).join('');
 
 const offer=[
  {t:'Deutsch von null (A1 und A2)',d:'Aussprache, nützliche Sätze und Grundgrammatik Schritt für Schritt – auch mit Erklärungen auf Spanisch.'},

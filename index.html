@@ -161,6 +161,11 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 .lang b{background:var(--or);color:#fff}
 .lang a{border:1px solid var(--line)}
 @media(max-width:760px){nav .lang{margin-left:auto}}
+.menu-btn{display:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;width:44px;height:40px;cursor:pointer;color:var(--ink);font:inherit;padding:0}
+.menu-btn svg{display:block;margin:auto}
+@media(max-width:760px){nav .wrap{gap:8px 6px;flex-wrap:wrap}.menu-btn{display:block;order:2}nav .lang{order:1}nav a.l{order:3}nav.open a.l{display:block;flex:0 0 100%;padding:12px 4px;border-top:1px solid var(--line);font-size:17px}nav.open .wrap{row-gap:0}}
+@media(max-width:385px){.lang a,.lang b{min-width:30px}.menu-btn{width:38px}}
+
 </style>
 </head>
 <body>
@@ -173,6 +178,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  <a class="l" href="#paises">Suiza · Alemania · Austria</a>
  <a class="l" href="#contacto">Contacto</a>
  <span class="lang"><b>ES</b><a href="de/index.html" hreflang="de" lang="de">DE</a></span>
+ <button class="menu-btn" type="button" aria-label="Menú" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div></nav>
 
 <header class="hero band" id="inicio"><div class="wrap">
@@ -331,5 +337,6 @@ const offer=[
 document.getElementById('offer').innerHTML=offer.map(o=>`<div class="item"><h3>${esc(o.t)}</h3><p>${esc(o.d)}</p></div>`).join('');
 }
 </script>
+<script>(function(){var n=document.querySelector('nav'),b=n.querySelector('.menu-btn');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});n.querySelectorAll('a.l').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded',false)})})})();</script>
 </body>
 </html>

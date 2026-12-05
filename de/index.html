@@ -97,7 +97,6 @@ nav a.l:hover{color:var(--or2)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
 .book{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
 .cover{background:var(--or);color:#fff;padding:22px;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.cover::after{content:"";position:absolute;right:18px;top:18px;width:44px;height:56px;border:3px solid #ffffff99;border-radius:4px}
 .cover small{font-weight:700;font-size:14px;opacity:.95}
 .cover h3{font-size:26px;margin-top:6px}
 .book:nth-child(2) .cover{background:#d9560f}
@@ -105,7 +104,8 @@ nav a.l:hover{color:var(--or2)}
 .book:nth-child(4) .cover{background:#2b4a6f}
 .book:nth-child(5) .cover{background:#6b6259}
 .book .pr{margin:auto 0 14px;color:var(--soft)}.book .pr+.btn{margin-top:0}.book .pr b{font-size:22px;color:var(--ink,#1f1a17)}
-#books{grid-template-columns:repeat(2,minmax(0,1fr))}
+#books{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){#books{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#books{grid-template-columns:minmax(0,1fr)}}
 .book .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .book ul{margin:0 0 18px;padding-left:20px;color:var(--soft)}
@@ -162,10 +162,11 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 <body>
 <nav><div class="wrap">
  <a class="logo" href="#inicio"><i><svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="#fff"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="15" r="1.8" fill="#F26A1B"/></svg></i><span><b>Password<span>learn</span></b><small>Deutsch mit Beatrix Bernhard</small></span></a>
- <a class="l" href="#muestra">Gratis testen</a>
  <a class="l" href="#unterricht">Unterricht</a>
- <a class="l" href="#laender">Schweiz · Deutschland · Österreich</a>
  <a class="l" href="#precios">Preise</a>
+ <a class="l" href="#laender">Schweiz · Deutschland · Österreich</a>
+ <a class="l" href="#hefte">Arbeitshefte</a>
+ <a class="l" href="#muestra">Gratis testen</a>
  <a class="l" href="#contacto">Kontakt</a>
  <span class="lang"><a href="../index.html" hreflang="es" lang="es">ES</a><b>DE</b></span>
 </div></nav>
@@ -190,19 +191,6 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  </div>
 </div></header>
 <div class="strip"><div class="wrap"><span>Von null bis C1</span><span>Einzelunterricht über Zoom</span><span>Prüfungsnahes Material</span><span>Erklärungen auch auf Spanisch</span></div></div>
-
-<section class="band" id="muestra"><div class="wrap sample">
- <div>
-  <h2>Testen Sie Aufgaben auf B2-Niveau</h2>
-  <p class="intro">So arbeite ich: Aufgaben auf echtem Prüfungsniveau und zu jeder Lösung die Erklärung, warum genau diese Antwort richtig ist und die anderen nicht. Wählen Sie eine Aufgabe und antworten Sie.</p>
-  <p class="intro">In der B2-Prüfung stehen in den Aufgaben selten dieselben Wörter wie im Text. Entscheidend ist, die Nuance zu verstehen.</p>
- </div>
- <div class="board">
-  <div class="bhead"><span>Kostenlose Probe</span><span id="score">0 von 3 richtig</span></div>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="q" id="q"></div>
- </div>
-</div></section>
 
 <section class="band tint" id="unterricht"><div class="wrap two">
  <div>
@@ -233,7 +221,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  </div>
 </div></section>
 
-<section class="band" id="laender"><div class="wrap">
+<section class="band tint" id="laender"><div class="wrap">
  <h2>Sie leben in der Schweiz, in Deutschland oder in Österreich?</h2>
  <p class="intro">Viele meiner Lernenden leben bereits in einem deutschsprachigen Land und brauchen Deutsch für ihre Bewilligung, ihren Beruf oder ihren Alltag. Ich bereite Sie gezielt auf das vor, was in Ihrem Land verlangt wird.</p>
  <div class="grid3 land">
@@ -243,10 +231,23 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  </div>
 </div></section>
 
-<section class="band tint"><div class="wrap">
+<section class="band" id="hefte"><div class="wrap">
  <h2>Arbeitshefte für die B2-Prüfung</h2>
  <p class="intro">E-Books im PDF-Format mit prüfungsnahen Aufgaben und Zeitvorgaben. <b>Wichtig:</b> Die Strategien und Lösungserklärungen sind auf Spanisch. Die Hefte eignen sich deshalb besonders für spanischsprachige Lernende.</p>
  <div class="grid3" id="books"></div>
+</div></section>
+
+<section class="band tint" id="muestra"><div class="wrap sample">
+ <div>
+  <h2>Testen Sie Aufgaben auf B2-Niveau</h2>
+  <p class="intro">So arbeite ich: Aufgaben auf echtem Prüfungsniveau und zu jeder Lösung die Erklärung, warum genau diese Antwort richtig ist und die anderen nicht. Wählen Sie eine Aufgabe und antworten Sie.</p>
+  <p class="intro">In der B2-Prüfung stehen in den Aufgaben selten dieselben Wörter wie im Text. Entscheidend ist, die Nuance zu verstehen.</p>
+ </div>
+ <div class="board">
+  <div class="bhead"><span>Kostenlose Probe</span><span id="score">0 von 3 richtig</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="q" id="q"></div>
+ </div>
 </div></section>
 
 <section class="band" id="preguntas"><div class="wrap">
@@ -307,8 +308,8 @@ render();
 const books=[
  {n:"Heft 1",t:"Der Beschwerdebrief",s:"Schriftlicher Ausdruck",p:["Aufbau und Redemittel für den Brief","Wortschatz und Grammatik der Beschwerde","Musterbriefe und Übungen mit Lösungen"],u:"https://go.hotmart.com/I108733781M",pr:"15"},
  {n:"Heft 2",t:"Sprachbausteine",s:"Grammatik und Wortschatz",p:["12 prüfungsnahe Texte","120 Lücken beider Aufgabentypen","Jede Lösung mit Regel erklärt (auf Spanisch)"],u:"https://go.hotmart.com/C108745380D",pr:"15"},
- {n:"Heft 3",t:"Leseverstehen",s:"Leseverstehen",p:["Alle 3 Teile des Leseverstehens","14 Trainingseinheiten, 90 Aufgaben","Synonyme, Paraphrasen und typische Fallen"],u:"https://go.hotmart.com/C108762314T",pr:"15"},
- {n:"Heft 4",t:"Hörverstehen",s:"Hörverstehen",p:["6 komplette Prüfungen mit 18 Audios","Anweisungen und Lesezeit wie in der Prüfung","120 Aufgaben, Transkripte und Übersetzung"],u:"https://go.hotmart.com/E108781341P?dp=1",pr:"20"},
+ {n:"Heft 3",t:"Leseverstehen",s:"Lesen",p:["Alle 3 Teile des Leseverstehens","14 Trainingseinheiten, 90 Aufgaben","Synonyme, Paraphrasen und typische Fallen"],u:"https://go.hotmart.com/C108762314T",pr:"15"},
+ {n:"Heft 4",t:"Hörverstehen",s:"Hören",p:["6 komplette Prüfungen mit 18 Audios","Anweisungen und Lesezeit wie in der Prüfung","120 Aufgaben, Transkripte und Übersetzung"],u:"https://go.hotmart.com/E108781341P?dp=1",pr:"20"},
  {n:"Heft 5",t:"Sprechen",s:"Mündlicher Ausdruck",p:["Die 3 Teile der mündlichen Prüfung und schwierige Situationen","6 Prüfungen mit Modelldialogen und eine Abschlusssimulation","2 Videos mit einer Simulation der mündlichen Prüfung"],u:"https://go.hotmart.com/Y108798434I?dp=1",pr:"20"}
 ];
 document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Deutsch B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> zzgl. MwSt.</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Auf Hotmart ansehen</a>`:`<span class="soon">Bald erhältlich</span>`}</div></article>`).join('');

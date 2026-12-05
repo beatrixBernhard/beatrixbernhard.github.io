@@ -162,6 +162,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 @media(max-width:760px){nav .wrap{gap:8px 6px;flex-wrap:wrap}.menu-btn{display:block;order:2}nav .lang{order:1}nav a.l{order:3}nav.open a.l{display:block;flex:0 0 100%;padding:12px 4px;border-top:1px solid var(--line);font-size:17px}nav.open .wrap{row-gap:0}}
 @media(max-width:385px){.lang a,.lang b{min-width:30px}.menu-btn{width:38px}}
 
+.book .ej{margin-top:10px}
 </style>
 </head>
 <body>
@@ -250,7 +251,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
   <p class="intro">In der B2-Prüfung stehen in den Aufgaben selten dieselben Wörter wie im Text. Entscheidend ist, die Nuance zu verstehen.</p>
  </div>
  <div class="board">
-  <div class="bhead"><span>Kostenlose Probe</span><span id="score">0 von 3 richtig</span></div>
+  <div class="bhead"><span>Kostenlose Probe</span><span id="score">0 von 4 richtig</span></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="q" id="q"></div>
  </div>
@@ -295,6 +296,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const Q=[
+ {tab:"Beschwerdebrief",k:"Heft 1 · Welcher Satz passt in einen Beschwerdebrief?",s:"Sie möchten Ihr Geld zurück. Welcher Satz passt?",o:{a:"Ich will sofort mein Geld zurück!",b:"Ich bitte Sie daher, mir den Betrag zu erstatten.",c:"Gebt mir bitte mein Geld zurück."},c:"b",w:"b ist formell und höflich: „Ich bitte Sie …, … zu erstatten“. a ist eine aggressive Forderung („Ich will … sofort“), und c benutzt den Imperativ für „ihr“ („Gebt“): In einem formellen Brief steht immer „Sie“."},
  {tab:"Sprachbausteine",k:"Heft 2 · Welches Wort passt?",s:"Es ___ toll, wenn Sie mir bald schreiben würden.",o:{a:"wäre",b:"hätte",c:"würde"},c:"a",w:"Mit dem Adjektiv „toll“ brauchen wir „sein“ im Konjunktiv II: „Es wäre toll“. „hätte“ kommt von „haben“ und passt nicht zu einem Adjektiv; „würde“ bräuchte am Satzende noch einen Infinitiv („Es würde toll sein“)."},
  {tab:"Leseverstehen",k:"Heft 3 · Welche Überschrift passt?",s:"«Die Befürchtung der Verwaltung, die Kosten würden aus dem Ruder laufen, hat sich als unbegründet erwiesen.»",o:{a:"Gesunde Klinikkost sprengt das Budget",b:"Klinik spart, indem sie Personal abbaut",c:"Die gefürchtete Kostenexplosion blieb aus"},c:"c",w:"„aus dem Ruder laufen“ heißt „außer Kontrolle geraten“, und diese Befürchtung war „unbegründet“: Die gefürchtete Kostenexplosion „blieb aus“. a ist die Falle: gleiches Thema, aber genau das, was NICHT passiert ist. b steht nicht im Satz."},
  {tab:"Paraphrase",k:"Heft 3 · Welcher Satz bedeutet dasselbe?",s:"«Die neue Regel stößt auf wenig Gegenliebe.»",o:{a:"Die neue Regel ist kaum bekannt.",b:"Die neue Regel ist ziemlich unbeliebt.",c:"Die neue Regel ist sehr beliebt."},c:"b",w:"„auf wenig Gegenliebe stoßen“ heißt „wenig Zustimmung finden“. c sagt das Gegenteil, und a verwechselt „unbeliebt“ mit „unbekannt“."}
@@ -305,20 +307,23 @@ const render=()=>{
  tabs.innerHTML=Q.map((x,i)=>`<button class="tab" role="tab" id="t${i}" aria-selected="${i===cur}">${esc(x.tab)}</button>`).join('');
  const x=Q[cur],d=done[cur];
  qb.innerHTML=`<div class="k">${esc(x.k)}</div><div class="s">${esc(x.s)}</div><div class="opts">${Object.entries(x.o).map(([l,t])=>`<button class="opt ${d?(l===x.c?'ok':(l===d?'no':'')):''}" data-l="${l}" id="o${cur}${l}"><b>${l}</b><span>${esc(t)}</span></button>`).join('')}</div><div class="why ${d?'on':''}"><strong>${d===x.c?'Richtig! ':d?'Fast. ':''}</strong>${esc(x.w)}</div>`;
- sc.textContent=`${done.filter((d,i)=>d===Q[i].c).length} von 3 richtig`;
+ sc.textContent=`${done.filter((d,i)=>d===Q[i].c).length} von ${Q.length} richtig`;
 };
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=+b.id.slice(1);render();});
 qb.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||done[cur])return;done[cur]=b.dataset.l;render();});
 render();
+const go=()=>{const m=location.hash.match(/^#m(\d)$/);if(m&&+m[1]<Q.length){cur=+m[1];render();document.getElementById('muestra').scrollIntoView();}};
+window.addEventListener('hashchange',go);go();
+
 
 const books=[
- {n:"Heft 1",t:"Der Beschwerdebrief",s:"Schriftlicher Ausdruck",p:["Aufbau und Redemittel für den Brief","Wortschatz und Grammatik der Beschwerde","Musterbriefe und Übungen mit Lösungen"],u:"https://go.hotmart.com/I108733781M",pr:"15"},
- {n:"Heft 2",t:"Sprachbausteine",s:"Grammatik und Wortschatz",p:["12 prüfungsnahe Texte","120 Lücken beider Aufgabentypen","Jede Lösung mit Regel erklärt (auf Spanisch)"],u:"https://go.hotmart.com/C108745380D",pr:"15"},
- {n:"Heft 3",t:"Leseverstehen",s:"Lesen",p:["Alle 3 Teile des Leseverstehens","14 Trainingseinheiten, 90 Aufgaben","Synonyme, Paraphrasen und typische Fallen"],u:"https://go.hotmart.com/C108762314T",pr:"15"},
+ {n:"Heft 1",t:"Der Beschwerdebrief",s:"Schriftlicher Ausdruck",p:["Aufbau und Redemittel für den Brief","Wortschatz und Grammatik der Beschwerde","Musterbriefe und Übungen mit Lösungen"],u:"https://go.hotmart.com/I108733781M",pr:"15",ej:"#m0"},
+ {n:"Heft 2",t:"Sprachbausteine",s:"Grammatik und Wortschatz",p:["12 prüfungsnahe Texte","120 Lücken beider Aufgabentypen","Jede Lösung mit Regel erklärt (auf Spanisch)"],u:"https://go.hotmart.com/C108745380D",pr:"15",ej:"#m1"},
+ {n:"Heft 3",t:"Leseverstehen",s:"Lesen",p:["Alle 3 Teile des Leseverstehens","14 Trainingseinheiten, 90 Aufgaben","Synonyme, Paraphrasen und typische Fallen"],u:"https://go.hotmart.com/C108762314T",pr:"15",ej:"#m2"},
  {n:"Heft 4",t:"Hörverstehen",s:"Hören",p:["6 komplette Prüfungen mit 18 Audios","Anweisungen und Lesezeit wie in der Prüfung","120 Aufgaben, Transkripte und Übersetzung"],u:"https://go.hotmart.com/E108781341P?dp=1",pr:"20"},
  {n:"Heft 5",t:"Sprechen",s:"Mündlicher Ausdruck",p:["Die 3 Teile der mündlichen Prüfung und schwierige Situationen","6 Prüfungen mit Modelldialogen und eine Abschlusssimulation","2 Videos mit einer Simulation der mündlichen Prüfung"],u:"https://go.hotmart.com/Y108798434I?dp=1",pr:"20"}
 ];
-document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Deutsch B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> zzgl. MwSt.</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Auf Hotmart ansehen</a>`:`<span class="soon">Bald erhältlich</span>`}</div></article>`).join('');
+document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Deutsch B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> zzgl. MwSt.</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Auf Hotmart ansehen</a>${b.ej?`<a class="btn b2 ej" href="${esc(b.ej)}">▶ Kostenlose Probeaufgabe</a>`:''}`:`<span class="soon">Bald erhältlich</span>`}</div></article>`).join('');
 
 const offer=[
  {t:'Deutsch von null (A1 und A2)',d:'Aussprache, nützliche Sätze und Grundgrammatik Schritt für Schritt – auch mit Erklärungen auf Spanisch.'},

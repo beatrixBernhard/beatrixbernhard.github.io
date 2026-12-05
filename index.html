@@ -21,7 +21,7 @@
 {"@type":"Question","name":"¿Preparas el examen fide de Suiza?","acceptedAnswer":{"@type":"Answer","text":"Sí. Beatrix ha preparado a alumnos hispanohablantes para el examen fide, que se pide en Suiza para el permiso de residencia y la nacionalidad."}},
 {"@type":"Question","name":"Vivo en Alemania o Austria, ¿puedo dar clases de alemán online contigo?","acceptedAnswer":{"@type":"Answer","text":"Sí. Las clases son individuales por Zoom, así que se pueden hacer desde Alemania, Austria, Suiza, España o cualquier país."}},
 {"@type":"Question","name":"¿En qué idioma se explica?","acceptedAnswer":{"@type":"Answer","text":"Las explicaciones pueden ser en español y la práctica es en alemán. Beatrix es alemana nativa y vive en España."}},
-{"@type":"Question","name":"¿Qué son los cuadernos B2 de Passwordlearn?","acceptedAnswer":{"@type":"Answer","text":"Cuadernos en PDF de entrenamiento para el examen B2 de alemán: carta de queja, Sprachbausteine, comprensión lectora y comprensión auditiva con audios, con todas las soluciones explicadas en español."}}
+{"@type":"Question","name":"¿Qué son los cuadernos B2 de Passwordlearn?","acceptedAnswer":{"@type":"Answer","text":"Cuadernos en PDF de entrenamiento para el examen B2 de alemán: carta de queja, gramática y vocabulario (Sprachbausteine), comprensión lectora, comprensión auditiva con audios, expresión oral con vídeos y petición de información, con todas las soluciones explicadas en español."}}
 ]}]}
 </script>
 <style>
@@ -106,6 +106,7 @@ nav a.l:hover{color:var(--or2)}
 .book:nth-child(3) .cover{background:#1f1a17}
 .book:nth-child(4) .cover{background:#2b4a6f}
 .book:nth-child(5) .cover{background:#6b6259}
+.book:nth-child(6) .cover{background:#2f6863}
 .book .ej{margin-top:10px}
 .book .pr{margin:auto 0 14px;color:var(--soft)}.book .pr+.btn{margin-top:0}.book .pr b{font-size:22px;color:var(--ink,#1f1a17)}
 #books{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -215,7 +216,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
   <p class="intro">En el examen B2 casi nunca aparecen las mismas palabras que en el texto. Lo que cuenta es entender el matiz.</p>
  </div>
  <div class="board">
-  <div class="bhead"><span>Muestra gratuita</span><span id="score">0 de 4 acertadas</span></div>
+  <div class="bhead"><span>Muestra gratuita</span><span id="score">0 de 5 acertadas</span></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="q" id="q"></div>
  </div>
@@ -270,7 +271,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
   <details><summary>Vivo en Alemania o Austria, ¿puedo dar clases contigo?</summary><p>Sí. Las clases son por Zoom, así que da igual dónde vivas. Adapto la preparación al examen y al alemán de tu país.</p></details>
   <details><summary>¿Puedo cambiar o cancelar una clase?</summary><p>Sí, sin coste hasta 12 horas antes de la clase. Si cancelas más tarde o no te conectas, la clase se cobra.</p></details>
   <details><summary>¿En qué idioma se explica?</summary><p>Las explicaciones pueden ser en español y la práctica es en alemán. Soy alemana nativa y vivo en España.</p></details>
-  <details><summary>¿Qué son los cuadernos B2 de Passwordlearn?</summary><p>Cuadernos en PDF de entrenamiento para el examen B2 de alemán: carta de queja, Sprachbausteine, comprensión lectora y comprensión auditiva con audios, con todas las soluciones explicadas en español.</p></details>
+  <details><summary>¿Qué son los cuadernos B2 de Passwordlearn?</summary><p>Cuadernos en PDF de entrenamiento para el examen B2 de alemán: carta de queja, gramática y vocabulario (Sprachbausteine), comprensión lectora, comprensión auditiva con audios, expresión oral con vídeos y petición de información, con todas las soluciones explicadas en español.</p></details>
  </div>
 </div></section>
 
@@ -305,7 +306,8 @@ const Q=[
  {tab:"Carta de queja (Beschwerde)",k:"Cuaderno 1 · ¿Qué frase es adecuada en una carta de queja?",s:"Sie möchten Ihr Geld zurück. Welcher Satz passt?",o:{a:"Ich will sofort mein Geld zurück!",b:"Ich bitte Sie daher, mir den Betrag zu erstatten.",c:"Gebt mir bitte mein Geld zurück."},c:"b",w:"b es formal y cortés: «Ich bitte Sie …, … zu erstatten». a es una exigencia agresiva («Ich will … sofort») y c usa el imperativo de «ihr» («Gebt»): en una carta formal siempre se usa «Sie»."},
  {tab:"Gramática (Sprachbausteine)",k:"Cuaderno 2 · Elige la palabra correcta",s:"Es ___ toll, wenn Sie mir bald schreiben würden.",o:{a:"wäre",b:"hätte",c:"würde"},c:"a",w:"Con «toll» necesitamos el verbo «sein» en Konjunktiv II: «Es wäre toll». «hätte» viene de «haben» y no combina con un adjetivo así, y «würde» necesitaría otro infinitivo al final («Es würde toll sein»)."},
  {tab:"Lectura (Leseverstehen)",k:"Cuaderno 3 · ¿Qué titular encaja?",s:"«Die Befürchtung der Verwaltung, die Kosten würden aus dem Ruder laufen, hat sich als unbegründet erwiesen.»",o:{a:"Gesunde Klinikkost sprengt das Budget",b:"Klinik spart, indem sie Personal abbaut",c:"Die gefürchtete Kostenexplosion blieb aus"},c:"c",w:"«aus dem Ruder laufen» significa descontrolarse, y ese temor resultó infundado («unbegründet»): la explosión de costes que se temía no llegó («blieb aus»). a es la trampa: habla del mismo tema, pero dice justo lo que NO pasó. b no aparece en la frase."},
- {tab:"Paráfrasis",k:"Cuaderno 3 · ¿Qué frase significa lo mismo?",s:"«Die neue Regel stößt auf wenig Gegenliebe.»",o:{a:"Die neue Regel ist kaum bekannt.",b:"Die neue Regel ist ziemlich unbeliebt.",c:"Die neue Regel ist sehr beliebt."},c:"b",w:"«auf wenig Gegenliebe stoßen» significa tener poca aceptación. c dice lo contrario, y a confunde «poca aceptación» con «poco conocida»."}
+ {tab:"Paráfrasis",k:"Cuaderno 3 · ¿Qué frase significa lo mismo?",s:"«Die neue Regel stößt auf wenig Gegenliebe.»",o:{a:"Die neue Regel ist kaum bekannt.",b:"Die neue Regel ist ziemlich unbeliebt.",c:"Die neue Regel ist sehr beliebt."},c:"b",w:"«auf wenig Gegenliebe stoßen» significa tener poca aceptación. c dice lo contrario, y a confunde «poca aceptación» con «poco conocida»."},
+ {tab:"Petición de información (Bitte um Informationen)",k:"Cuaderno 6 · Elige la palabra correcta",s:"Ich würde gern wissen, ___ der Kurs auch am Samstag stattfindet.",o:{a:"wenn",b:"dass",c:"ob"},c:"c",w:"Es una pregunta de sí o no dentro de una frase (pregunta indirecta): se introduce con «ob» y el verbo va al final. «wenn» expresa una condición o un momento, y «dass» no sirve para preguntar."}
 ];
 let cur=0;const done=Q.map(()=>null);
 const tabs=document.getElementById('tabs'),qb=document.getElementById('q'),sc=document.getElementById('score');
@@ -327,7 +329,8 @@ const books=[
  {n:"Cuaderno 2",t:"Gramática y vocabulario",s:"Sprachbausteine",p:["12 textos como en el examen","120 huecos de los dos tipos","Cada solución explicada con la regla"],u:"https://go.hotmart.com/C108745380D",pr:"15",ej:"#m1"},
  {n:"Cuaderno 3",t:"Comprensión lectora",s:"Leseverstehen",p:["Las 3 partes de la comprensión lectora","14 pruebas de entrenamiento, 90 preguntas","Sinónimos, paráfrasis y trampas típicas"],u:"https://go.hotmart.com/C108762314T",pr:"15",ej:"#m2"},
  {n:"Cuaderno 4",t:"Comprensión auditiva",s:"Hörverstehen",p:["6 exámenes completos con 18 audios","Instrucciones y tiempo de lectura como en el examen","120 preguntas, transcripción y traducción"],u:"https://go.hotmart.com/E108781341P?dp=1",pr:"20",ej:"ejercicios/hoerverstehen-b2.html"},
- {n:"Cuaderno 5",t:"Expresión oral",s:"Sprechen",p:["Las 3 partes de la prueba oral y las situaciones difíciles","6 exámenes con diálogos modelo y un simulacro final","2 vídeos de simulación de la prueba oral"],u:"https://go.hotmart.com/Y108798434I?dp=1",pr:"20",ej:"ejercicios/sprechen-b2.html"}
+ {n:"Cuaderno 5",t:"Expresión oral",s:"Sprechen",p:["Las 3 partes de la prueba oral y las situaciones difíciles","6 exámenes con diálogos modelo y un simulacro final","2 vídeos de simulación de la prueba oral"],u:"https://go.hotmart.com/Y108798434I?dp=1",pr:"20",ej:"ejercicios/sprechen-b2.html"},
+ {n:"Cuaderno 6",t:"La petición de información",s:"Bitte um Informationen",p:["Gramática: preguntas indirectas, Konjunktiv II y más","6 tareas de examen con e-mails modelo","Preparación para el examen en ordenador"],u:"https://go.hotmart.com/S108806980F",pr:"15",ej:"#m4"}
 ];
 document.getElementById('books').innerHTML=books.map(b=>`<article class="book"><div class="cover"><small>Alemán B2 · ${esc(b.n)}</small><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span></div><div class="in"><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.pr?`<p class="pr"><b>${esc(b.pr)} €</b> + IVA</p>`:''}${b.u?`<a class="btn b1" href="${esc(b.u)}">Ver en Hotmart</a>${b.ej?`<a class="btn b2 ej" href="${esc(b.ej)}">▶ Prueba un ejercicio gratis</a>`:''}`:`<span class="soon">Disponible muy pronto</span>${b.ej?`<a class="ej" href="${esc(b.ej)}">▶ Prueba el simulador gratis</a>`:''}`}</div></article>`).join('');
 

@@ -110,6 +110,8 @@ nav .cta-s{min-height:42px;padding:0 16px;font-size:15px;border-radius:11px}
 .note{font-size:15px;color:var(--mute);margin-top:22px}
 /* cuadernos */
 .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.lvl{font-size:clamp(24px,2.4vw,30px);margin:48px 0 0}.lvl span{font-family:"Source Sans 3",sans-serif;font-size:17px;font-weight:600;color:var(--mute);letter-spacing:0}
+.cgrid{margin-top:20px!important}
 .cd{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
 .cd:hover{border-color:#e9b896;box-shadow:0 16px 32px -18px #b8480c66;transform:translateY(-3px)}
 .cd .n{font-weight:700;font-size:14px;color:var(--or-d)}
@@ -123,6 +125,7 @@ nav .cta-s{min-height:42px;padding:0 16px;font-size:15px;border-radius:11px}
 .cd .try{margin-top:12px;font-size:15px}
 /* a1 */
 .a1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.a1list{display:grid;gap:18px}
 .a1card{background:var(--dark);color:#f4ebe4;border-radius:22px;padding:clamp(26px,3vw,38px)}
 .a1card .n{color:#ff9a5c;font-weight:700;font-size:15px}
 .a1card h3{font-size:30px;color:#fff;margin:6px 0 4px}
@@ -261,7 +264,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  <h2>¿Qué necesitas?</h2>
  <ul class="plist">
   <li><a href="#libros"><h3>Un libro con todo el examen</h3><p>Alemán B1 y B2 en Amazon, en papel o Kindle. Todas las partes del examen y audios gratis.</p><span class="pr">desde 9,99 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-  <li><a href="#cuadernos"><h3>Practicar una parte concreta</h3><p>Cuadernos en PDF: carta, gramática, lectura, audición o prueba oral. Los descargas al momento.</p><span class="pr">desde 15 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  <li><a href="#cuadernos"><h3>Practicar una parte concreta</h3><p>Cuadernos en PDF de B1 y B2: escritura, gramática, lectura, audición o prueba oral. Los descargas al momento.</p><span class="pr">desde 15 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
   <li><a href="#clases"><h3>Clases conmigo</h3><p>Clases individuales por Zoom de 50 minutos, con material adaptado a tu examen y a tu trabajo.</p><span class="pr">32 € la clase <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
   <li><a href="#desdecero"><h3>Empezar desde cero</h3><p>La serie «Ankommen» (A1): vídeos gratis en YouTube y un cuaderno por capítulo.</p><span class="pr">vídeos gratis <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
  </ul>
@@ -288,10 +291,13 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 </div></section>
 
 <section class="band tint" id="cuadernos"><div class="wrap">
- <h2>Cuadernos B2 por partes del examen</h2>
- <p class="intro">¿Solo te cuesta una parte? Cada cuaderno es un PDF centrado en una parte del examen B2, con tiempo recomendado y soluciones explicadas. <b>Cada uno tiene un ejercicio gratis para probar antes de comprar.</b></p>
+ <h2>Cuadernos por partes del examen</h2>
+ <p class="intro">¿Solo te cuesta una parte? Cada cuaderno es un PDF centrado en una parte del examen, con tiempo recomendado y soluciones explicadas en español. Descarga inmediata.</p>
+ <h3 class="lvl">Nivel B1</h3>
+ <div class="cgrid" id="booksb1"></div>
+ <h3 class="lvl">Nivel B2 <span>· cada cuaderno tiene un ejercicio gratis para probar</span></h3>
  <div class="cgrid" id="books"></div>
- <p class="note">Precios + IVA. Pago seguro en Hotmart y descarga inmediata. Material independiente, no oficial.</p>
+ <p class="note">Precios + IVA. Pago seguro en Hotmart. Preparación para el telc Deutsch, también útil para el Goethe. Material independiente, no oficial.</p>
 </div></section>
 
 <section class="band" id="videos"><div class="wrap">
@@ -319,7 +325,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
   <h2>Alemán desde cero: la serie «Ankommen»</h2>
   <p class="intro">Aprende con Marta, que llega a Alemania para trabajar. Cada capítulo es una situación real: el vídeo es gratis en YouTube y el cuaderno trae ejercicios, gramática en español y todas las soluciones.</p>
  </div>
- <div id="a1books"></div>
+ <div id="a1books" class="a1list"></div>
 </div></section>
 
 <section class="band tint" id="clases"><div class="wrap classes">
@@ -428,7 +434,15 @@ const videos=[
 ];
 document.getElementById('vlist').innerHTML=videos.map(v=>`<a class="vd" href="https://www.youtube.com/watch?v=${esc(v.id)}"><div class="th"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>${esc(v.k)}</span></div><h3>${esc(v.t)}</h3></a>`).join('');
 const a1books=[
- {n:"Capítulo 1",t:"En el aeropuerto",s:"Am Flughafen",p:["Vídeo con subtítulos en alemán y español","Saludos, presentarte, el verbo sein y el alfabeto","8 ejercicios y quiz con soluciones explicadas"],u:"https://go.hotmart.com/C108807835F",pr:"5",ej:"https://youtu.be/LXabJxVGj54"}
+ {n:"Capítulo 1",t:"En el aeropuerto",s:"Am Flughafen",p:["Vídeo con subtítulos en alemán y español","Saludos, presentarte, el verbo sein y el alfabeto","8 ejercicios y quiz con soluciones explicadas"],u:"https://go.hotmart.com/C108807835F",pr:"5",ej:"https://youtu.be/LXabJxVGj54"},
+ {n:"Capítulo 2",t:"El autobús",s:"Der Bus",p:["Segundo capítulo de la serie «Ankommen»","Vídeo y cuaderno con ejercicios","Soluciones explicadas en español"],u:"https://go.hotmart.com/P108836348L?dp=1"}
+];
+const booksb1=[
+ {n:"Cuaderno 1",t:"El e-mail",s:"Schreiben",p:["E-mail informal, semiformal y formal","6 tareas con modelos y frases útiles","Modelos y soluciones explicadas"],u:"https://go.hotmart.com/R109096949B",pr:"15"},
+ {n:"Cuaderno 2",t:"Gramática y vocabulario",s:"Sprachbausteine",p:["Textos como en el examen, de los dos tipos","Resumen de la gramática que más se evalúa","Cada solución explicada con la regla"],u:"https://go.hotmart.com/X109103386P",pr:"15"},
+ {n:"Cuaderno 3",t:"Comprensión lectora",s:"Leseverstehen",p:["Las 3 partes de la comprensión lectora","8 pruebas, 50 preguntas","Sinónimos y paráfrasis: la clave del B1"],u:"https://go.hotmart.com/X109103583D",pr:"15"},
+ {n:"Cuaderno 4",t:"Comprensión auditiva",s:"Hörverstehen",p:["6 pruebas completas con 18 audios","120 preguntas con hoja de resultados","Transcripciones de todos los audios"],u:"https://go.hotmart.com/E109103822B?dp=1",pr:"20"},
+ {n:"Cuaderno 5",t:"Expresión oral",s:"Sprechen",p:["Las 3 partes de la prueba oral","6 temas nuevos y frases para reaccionar","Diálogos modelo y autoevaluación"],u:"https://go.hotmart.com/L109103663H",pr:"20"}
 ];
 const books=[
  {n:"Cuaderno 1",t:"La carta de queja",s:"Beschwerde",p:["Estructura y frases clave para la carta","Vocabulario y gramática de la queja","Modelos y ejercicios con soluciones"],u:"https://go.hotmart.com/I108733781M",pr:"15",ej:"#m0"},
@@ -438,9 +452,10 @@ const books=[
  {n:"Cuaderno 5",t:"Expresión oral",s:"Sprechen",p:["Las 3 partes de la prueba oral","6 pruebas con diálogos modelo","2 vídeos de simulación de la prueba oral"],u:"https://go.hotmart.com/Y108798434I?dp=1",pr:"20",ej:"ejercicios/sprechen-b2.html"},
  {n:"Cuaderno 6",t:"La petición de información",s:"Bitte um Informationen",p:["Preguntas indirectas y Konjunktiv II","6 tareas de examen con e-mails modelo","Preparación para el examen en ordenador"],u:"https://go.hotmart.com/S108806980F",pr:"15",ej:"#m4"}
 ];
-const card=b=>`<article class="cd"><span class="n">${esc(b.n)}</span><h3>${esc(b.t)}</h3><span class="de">${esc(b.s)}</span><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="foot"><b>${esc(b.pr)} € <small>+ IVA</small></b><a class="btn b1" href="${esc(b.u)}">Comprar</a></div><a class="link try" href="${esc(b.ej)}">Prueba un ejercicio gratis</a></article>`;
+const card=b=>`<article class="cd"><span class="n">${esc(b.n)}</span><h3>${esc(b.t)}</h3><span class="de">${esc(b.s)}</span><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="foot"><b>${esc(b.pr)} € <small>+ IVA</small></b><a class="btn b1" href="${esc(b.u)}">Comprar</a></div>${b.ej?`<a class="link try" href="${esc(b.ej)}">Prueba un ejercicio gratis</a>`:''}</article>`;
 document.getElementById('books').innerHTML=books.map(card).join('');
-document.getElementById('a1books').innerHTML=a1books.map(b=>`<div class="a1card"><span class="n">Alemán A1 · ${esc(b.n)}</span><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="btns"><a class="btn b1" href="${esc(b.ej)}">Ver el vídeo gratis</a><a class="btn b2" href="${esc(b.u)}">Cuaderno · ${esc(b.pr)} €</a></div></div>`).join('');
+document.getElementById('booksb1').innerHTML=booksb1.map(card).join('');
+document.getElementById('a1books').innerHTML=a1books.map(b=>`<div class="a1card"><span class="n">Alemán A1 · ${esc(b.n)}</span><h3>${esc(b.t)}</h3><span>${esc(b.s)}</span><ul>${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="btns">${b.ej?`<a class="btn b1" href="${esc(b.ej)}">Ver el vídeo gratis</a>`:''}<a class="btn ${b.ej?'b2':'b1'}" href="${esc(b.u)}">Cuaderno${b.pr?' · '+esc(b.pr)+' €':''}</a></div></div>`).join('');
 const offer=[
  {t:'Alemán desde cero (A1 y A2)',d:'Pronunciación, frases útiles y gramática básica explicada en español, paso a paso.'},
  {t:'Preparación de exámenes B1, B2 y C1 (telc, Goethe, fide)',d:'Las cuatro destrezas con material de examen y estrategia para cada parte.'},

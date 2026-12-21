@@ -171,13 +171,18 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 .menu-btn svg{display:block;margin:auto}
 @media(max-width:760px){nav .wrap{gap:8px 6px;flex-wrap:wrap}.menu-btn{display:block;order:2}nav .lang{order:1}nav a.l{order:3}nav.open a.l{display:block;flex:0 0 100%;padding:12px 4px;border-top:1px solid var(--line);font-size:17px}nav.open .wrap{row-gap:0}}
 @media(max-width:385px){.lang a,.lang b{min-width:30px}.menu-btn{width:38px}}
-
+.amz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px;max-width:980px}
+.amz .book .cover{min-height:150px}.amz .book:nth-child(1) .cover{background:#0d4a44}.amz .book:nth-child(2) .cover{background:#1f3f6b}
+.amz .fmt{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.amz .fmt .btn{margin:0}
+.amz .au{margin-top:12px;font-weight:600}
+@media(max-width:700px){.amz{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
  <a class="logo" href="#inicio"><i><svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="#fff"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="15" r="1.8" fill="#F26A1B"/></svg></i><span><b>Password<span>learn</span></b><small>Alemán con Beatrix Bernhard</small></span></a>
  <a class="l" href="#cuadernos">Cuadernos</a>
+ <a class="l" href="#libros">Libros en Amazon</a>
  <a class="l" href="#muestra">Prueba gratis</a>
  <a class="l" href="#clases">Clases</a>
  <a class="l" href="#precios">Precios</a>
@@ -212,6 +217,25 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  <h2>Cuadernos para el examen B2</h2>
  <p class="intro"><b>Cada cuaderno tiene un ejercicio gratis: pruébalo antes de comprar.</b> E-books en PDF con ejercicios como en el examen, tiempo recomendado y todas las soluciones explicadas en español. Preparación para el telc Deutsch B2, también útiles para el Goethe B2. Material independiente, no oficial.</p>
  <div class="grid3" id="books"></div>
+</div></section>
+
+<section class="band" id="libros"><div class="wrap">
+ <h2>Mis libros en Amazon</h2>
+ <p class="intro"><b>¿Prefieres un libro completo?</b> Todo el entrenamiento del examen en un solo libro, en papel o en Kindle: comprensión lectora y auditiva con audios, gramática, expresión escrita y prueba oral, con todas las soluciones explicadas en español. Preparación para el telc Deutsch, también útil para el Goethe. Material independiente, no oficial.</p>
+ <div class="amz">
+  <article class="book"><div class="cover"><small>Libro · Amazon</small><h3>Alemán B1 – Preparación de examen</h3><span>Libro de entrenamiento completo</span></div><div class="in">
+   <ul><li>Todas las partes del examen B1</li><li>Audios gratis en esta web</li><li>Soluciones explicadas en español</li></ul>
+   <p class="pr"><b>24,99 €</b> tapa blanda · <b>9,99 €</b> Kindle</p>
+   <div class="fmt"><a class="btn b1" href="https://www.amazon.es/dp/B0HX4QW5JB">Comprar en papel</a><a class="btn b2" href="https://www.amazon.es/dp/B0HX4NLHMQ">Comprar en Kindle</a></div>
+   <a class="au" href="libro-b1/audio/">▶ Audios del libro B1</a>
+  </div></article>
+  <article class="book"><div class="cover"><small>Libro · Amazon</small><h3>Alemán B2 – Preparación de examen</h3><span>Libro de entrenamiento completo</span></div><div class="in">
+   <ul><li>Todas las partes del examen B2</li><li>Audios gratis en esta web</li><li>Soluciones explicadas en español</li></ul>
+   <p class="pr"><b>29,99 €</b> tapa blanda · <b>9,99 €</b> Kindle</p>
+   <div class="fmt"><a class="btn b1" href="https://www.amazon.es/dp/B0HX493G6F">Comprar en papel</a><a class="btn b2" href="https://www.amazon.es/dp/B0HW2TBMC5">Comprar en Kindle</a></div>
+   <a class="au" href="libro-b2/audio/">▶ Audios del libro B2</a>
+  </div></article>
+ </div>
 </div></section>
 
 <section class="band" id="desdecero"><div class="wrap">

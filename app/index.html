@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14453d">
+<title>Habla alemán A1 · Beatrix Bernhard</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#14453d;--o:#e8741a;--bg:#fbf6f0;--ink:#22303a;--mut:#7b8792;--ok:#2e9b5a;--bad:#d6365a;--der:#2f6fd6;--die:#d6365a;--das:#2e9b5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:0}
+.scr{display:none;min-height:100%;flex-direction:column}.scr.on{display:flex}
+header{background:var(--g);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 16px}
+header .k{color:#f39a4b;font-weight:800;font-size:13px;letter-spacing:1px}
+header h1{margin:2px 0 0;font-size:24px;line-height:1.15}
+header p{margin:6px 0 0;color:#cfe0dc;font-size:13px}
+.list{padding:14px;display:grid;gap:10px;max-width:640px;width:100%;margin:0 auto}
+.topic{background:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05);text-align:left;width:100%}
+.topic .ic{width:52px;height:52px;flex:0 0 52px}.topic .ic img{width:100%;height:100%}
+.topic b{display:block;font-size:15px}.topic small{color:var(--mut)}
+.topic .bar{height:6px;background:#eef1f3;border-radius:9px;margin-top:6px;overflow:hidden}.topic .bar i{display:block;height:100%;background:var(--ok)}
+.topic .lock{margin-left:auto;font-size:20px}
+.unlock{background:#fff;border:2px dashed var(--o);border-radius:18px;padding:14px;margin:4px 0}
+.unlock input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid #d9e0e4;margin:8px 0;text-transform:uppercase}
+.btn{background:var(--o);color:#fff;font-weight:800;border-radius:14px;padding:12px 16px;font-size:15px}
+.btn.dk{background:var(--g)}.btn.ghost{background:#eef1f3;color:var(--ink)}
+.top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--g);color:#fff}
+.top button{background:transparent;color:#fff;font-size:22px;padding:4px 8px}
+.top .prog{flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}.top .prog i{display:block;height:100%;background:#f39a4b;transition:width .3s}
+.top span{font-size:13px;font-weight:600}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px;max-width:560px;margin:0 auto;width:100%}
+.card{background:#fff;border-radius:28px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:22px;width:100%;text-align:center;position:relative}
+.card img{width:min(56vw,230px);height:min(56vw,230px)}
+.task{color:var(--mut);font-size:14px;margin-bottom:6px}
+.sent{font-size:20px;font-weight:600;line-height:1.35;margin-top:8px}
+.ans{min-height:58px;margin-top:10px}
+.ans .w{font-size:30px;font-weight:800}.ans .es{color:var(--mut);font-size:14px}
+.heard{min-height:22px;color:var(--mut);font-size:14px}
+.mic{width:96px;height:96px;border-radius:50%;background:var(--o);color:#fff;font-size:40px;box-shadow:0 8px 20px rgba(232,116,26,.35);display:flex;align-items:center;justify-content:center}
+.mic.rec{background:var(--bad);animation:p 1s infinite}@keyframes p{50%{transform:scale(1.08)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fb{position:absolute;inset:0;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:72px;pointer-events:none;opacity:0;transition:opacity .2s}
+.fb.ok{background:rgba(46,155,90,.12);opacity:1}.fb.bad{background:rgba(214,54,90,.10);opacity:1}
+.note{font-size:12px;color:var(--mut);text-align:center;padding:10px 18px}
+.done{text-align:center}.done h2{color:var(--g);font-size:26px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}footer a{color:var(--o)}
+.profe{display:flex;align-items:center;gap:12px;width:100%}
+.profe img{width:72px;height:72px;border-radius:50%;flex:0 0 72px;box-shadow:0 3px 10px rgba(0,0,0,.12);transition:transform .2s}
+.profe img.talk{transform:scale(1.08)}
+.bub{background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:15px;position:relative;flex:1;min-height:52px}
+.bub:before{content:'';position:absolute;left:-8px;top:20px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.bub .de{font-weight:600}.bub .es{color:var(--mut);font-size:13px}
+.bub.ok{background:#e8f6ee}.bub.ok:before{border-right-color:#e8f6ee}.bub.bad{background:#fdecef}.bub.bad:before{border-right-color:#fdecef}
+</style></head><body>
+
+<section class="scr on" id="home">
+<header><div class="k">ALEMÁN A1</div><h1>Habla alemán con Beatrix</h1><p>Mira el dibujo y dilo en voz alta. Si lo dices bien, pasas al siguiente.</p></header>
+<div class="list" id="topics"></div>
+<footer>Con el libro <b>Vocabulario alemán A1</b> de Beatrix Bernhard · <a href="https://beatrixbernhard.github.io">beatrixbernhard.github.io</a></footer>
+</section>
+
+<section class="scr" id="play">
+<div class="top"><button id="back" aria-label="Volver">‹</button><div class="prog"><i id="pg"></i></div><span id="cnt"></span></div>
+<div class="stage">
+ <div class="profe"><img id="pf" src="profe_escucha.png" alt="Beatrix"><div class="bub" id="bub"><div class="de">Hallo! Ich bin Beatrix.</div><div class="es">Pulsa el micrófono y di la palabra.</div></div></div>
+ <div class="card"><div class="fb" id="fb"></div>
+  <div class="task" id="task"></div>
+  <img id="pic" alt="">
+  <div class="sent" id="sent"></div>
+  <div class="ans" id="ans"></div>
+ </div>
+ <div class="heard" id="heard"></div>
+ <button class="mic" id="mic" aria-label="Hablar">🎤</button>
+ <div class="row">
+  <button class="btn ghost" id="listen">🔊 Escuchar</button>
+  <button class="btn ghost" id="hint">💡 Pista</button>
+  <button class="btn ghost" id="skip">Siguiente ›</button>
+ </div>
+ <div class="note" id="note"></div>
+</div>
+</section>
+
+<section class="scr" id="fin"><div class="stage done"><h2 id="finT">¡Tema terminado!</h2><p id="finP"></p>
+<button class="btn" id="again">Repetir los fallos</button><button class="btn dk" id="home2" style="margin-top:10px">Todos los temas</button></div></section>
+
+<script>
+const IMG='../a1/img/',AUD='../a1/audio/';
+const BOOK='ba98a44319b4b21a4dd9d165df2aaf45e18ab5d1164befb4dc90ec97e7cf15f2';
+let D=[],cur=null,queue=[],idx=0,fails=[],rec=null,listening=false,shownHint=0;
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const unlocked=()=>store.get('unl',false);
+const norm=s=>s.toLowerCase().normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?¿¡;:"'«»„“]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const full=w=>(w.art?w.art+' ':'')+w.word;
+const isNoun=w=>!!w.art;
+function target(w){return isNoun(w)?full(w):w.sent}
+
+function match(heardList,w){
+  const t=norm(target(w)).split(' ');
+  for(const h of heardList){
+    const H=norm(h).split(' ');
+    if(isNoun(w)){ // article + noun next to each other
+      const a=norm(w.art), n=norm(w.word).split(' ');
+      for(let i=0;i<H.length;i++){ if(H[i]===a && n.every((x,j)=>H[i+1+j]===x)) return true }
+    }else{
+      const key=norm(w.word).split(' ')[0];
+      const hit=t.filter(x=>H.includes(x)).length/t.length;
+      if(hit>=0.75 && H.some(x=>x===key||x.startsWith(key.slice(0,Math.max(4,key.length-2))))) return true;
+    }
+  }
+  return false;
+}
+
+
+const FB={ok1:['Super! Ich verstehe dich.','¡Genial! Te entiendo.'],ok2:['Sehr gut, genau so!','¡Muy bien, así es!'],ok3:['Perfekt! Das war richtig gut.','¡Perfecto! Te ha salido muy bien.'],
+no1:['Hm, das verstehe ich noch nicht.','Mmm, todavía no te entiendo. Escucha otra vez y repite.'],art:['Fast! Achte auf den Artikel.','¡Casi! La palabra está bien, pero fíjate en el artículo.'],
+none:['Ich habe dich nicht gehört.','No te he oído. Habla un poco más alto.'],end:['Toll! Ich bin stolz auf dich!','¡Genial! Has terminado el tema. ¡Estoy orgullosa de ti!']};
+let fbA=null;
+function profe(k,cls){const [de,es]=FB[k];$('bub').className='bub '+(cls||'');$('bub').innerHTML=`<div class="de">${de}</div><div class="es">${es}</div>`;
+ $('pf').src='profe_habla.png';$('pf').classList.add('talk');if(fbA)fbA.pause();fbA=new Audio('fb/'+k+'.mp3');
+ return new Promise(r=>{fbA.onended=()=>{$('pf').classList.remove('talk');$('pf').src='profe_escucha.png';r()};fbA.onerror=()=>r();fbA.play().catch(()=>r())})}
+function wrongArticle(alts,w){if(!w.art)return false;const n=norm(w.word);return alts.some(h=>{const H=norm(h).split(' ');const i=H.indexOf(n.split(' ')[0]);return i>0&&['der','die','das','den','dem'].includes(H[i-1])&&H[i-1]!==norm(w.art)})}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
+function renderHome(){
+  const done=store.get('done',{});
+  let h='';
+  D.forEach(t=>{
+    const lock=t.n>1&&!unlocked();
+    const d=(done[t.n]||[]).length, p=Math.round(100*d/t.w.length);
+    h+=`<button class="topic" data-n="${t.n}"><div class="ic"><img src="${IMG}${esc(t.w[0].img)}.svg" alt=""></div><div style="flex:1"><b>Tema ${t.n} · ${esc(t.es)}</b><small>${t.w.length} palabras${lock?'':' · '+p+' %'}</small><div class="bar"><i style="width:${lock?0:p}%"></i></div></div>${lock?'<span class="lock">🔒</span>':''}</button>`;
+    if(t.n===1&&!unlocked()) h+=`<div class="unlock"><b>Desbloquea los 12 temas</b><div style="font-size:13px;color:var(--mut)">Escribe el código de tu libro <i>Vocabulario alemán A1</i>.</div><input id="code" placeholder="CÓDIGO" autocomplete="off"><button class="btn" id="ok">Desbloquear</button><div id="cmsg" style="font-size:13px;margin-top:6px"></div></div>`;
+  });
+  $('topics').innerHTML=h;
+  document.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(n>1&&!unlocked()){$('code')?.focus();return}start(n)});
+  const ok=$('ok'); if(ok) ok.onclick=async()=>{const c=norm($('code').value).replace(/[^a-z0-9]/g,'').toUpperCase();if(await sha(c)===BOOK){store.set('unl',true);renderHome()}else $('cmsg').textContent='Código incorrecto. Revisa la página 2 de tu libro.'};
+}
+
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function start(n,only){cur=D[n-1];queue=only||cur.w.slice();idx=0;fails=[];show('play');card()}
+function card(){
+  const w=queue[idx];shownHint=0;
+  $('pg').style.width=(100*idx/queue.length)+'%';$('cnt').textContent=(idx+1)+'/'+queue.length;
+  $('pic').src=IMG+w.img+'.svg';
+  $('task').textContent=isNoun(w)?'Di la palabra con su artículo (der, die, das)':'Lee la frase en voz alta';
+  $('sent').innerHTML=isNoun(w)?'':esc(w.sent);
+  $('ans').innerHTML='';$('heard').textContent='';$('bub').className='bub';$('bub').innerHTML='<div class="de">'+(isNoun(w)?'Was ist das?':'Lies bitte vor.')+'</div><div class="es">'+(isNoun(w)?'¿Qué es esto? Dilo con el artículo.':'Lee la frase en voz alta.')+'</div>';$('fb').className='fb';$('fb').textContent='';
+}
+function reveal(){const w=queue[idx];$('ans').innerHTML=`<div class="w" style="color:var(--${w.art||'g'})">${esc(full(w))}</div><div class="es">${esc(w.es)} · «${esc(w.read)}»</div>`}
+function play(w,s){const a=new Audio(AUD+w.id+(s?'_s':'')+'.mp3');a.play().catch(()=>{})}
+function next(){idx++; if(idx>=queue.length) finish(); else card()}
+function finish(){
+  const done=store.get('done',{});const ok=queue.filter(w=>!fails.includes(w)).map(w=>w.id);
+  done[cur.n]=[...new Set([...(done[cur.n]||[]),...ok])];store.set('done',done);
+  $('finT').textContent=fails.length?'¡Bien hecho!':'¡Perfecto! 🎉';
+  $('finP').textContent=`Has dicho bien ${queue.length-fails.length} de ${queue.length}.`;
+  $('again').style.display=fails.length?'':'none';show('fin');if(!fails.length){new Audio('fb/end.mp3').play().catch(()=>{})}
+}
+async function success(){const w=queue[idx];$('fb').className='fb ok';$('fb').textContent='✅';reveal();await profe(['ok1','ok2','ok3'][Math.floor(Math.random()*3)],'ok');setTimeout(next,500)}
+function wrong(heard,art){const w=queue[idx];if(!fails.includes(w))fails.push(w);$('fb').className='fb bad';$('fb').textContent='🔁';profe(art?'art':'no1','bad').then(()=>{if(!art)play(w,!isNoun(w))});
+  $('heard').textContent=heard?`He entendido: «${heard}». Inténtalo otra vez.`:'No te he entendido. Inténtalo otra vez.';setTimeout(()=>{$('fb').className='fb'},900)}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(){
+  if(!SR){$('note').textContent='Tu navegador no reconoce la voz. Abre esta página en Chrome (Android) o Safari (iPhone).';return}
+  if(listening){rec&&rec.stop();return}
+  rec=new SR();rec.lang='de-DE';rec.interimResults=false;rec.maxAlternatives=5;
+  rec.onresult=e=>{const alts=[...e.results[0]].map(r=>r.transcript);if(match(alts,queue[idx]))success();else wrong(alts[0],wrongArticle(alts,queue[idx]))};
+  rec.onerror=e=>{if(e.error==='not-allowed'){$('heard').textContent='Permite el micrófono para practicar.'}else{$('heard').textContent='';profe('none','bad')}};
+  rec.onend=()=>{listening=false;$('mic').classList.remove('rec')};
+  listening=true;$('mic').classList.add('rec');$('heard').textContent='Te escucho…';rec.start();
+}
+$('mic').onclick=listen;
+$('listen').onclick=()=>{const w=queue[idx];reveal();play(w,!isNoun(w))};
+$('hint').onclick=()=>{const w=queue[idx];shownHint++;$('ans').innerHTML=shownHint===1?`<div class="es">${esc(w.es)}</div>`:`<div class="es">${esc(w.es)}</div><div class="w" style="font-size:22px">${esc((w.art?w.art+' ':'')+w.word[0])}…</div>`};
+$('skip').onclick=()=>{const w=queue[idx];if(!fails.includes(w))fails.push(w);next()};
+$('back').onclick=()=>{rec&&rec.abort();renderHome();show('home')};
+$('home2').onclick=()=>{renderHome();show('home')};
+$('again').onclick=()=>start(cur.n,fails.slice());
+fetch('../a1/app-data.json').then(r=>r.json()).then(d=>{D=d;renderHome()});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

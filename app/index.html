@@ -50,6 +50,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}footer a{c
 .profe img.talk{transform:scale(1.08)}
 .bub{background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:15px;position:relative;flex:1;min-height:52px}
 .bub:before{content:'';position:absolute;left:-8px;top:20px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.ans .syl{font-size:20px;letter-spacing:.5px;margin:2px 0 4px}
 .bub .de{font-weight:600}.bub .es{color:var(--mut);font-size:13px}
 .bub.ok{background:#e8f6ee}.bub.ok:before{border-right-color:#e8f6ee}.bub.bad{background:#fdecef}.bub.bad:before{border-right-color:#fdecef}
 </style></head><body>
@@ -74,6 +75,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}footer a{c
  <button class="mic" id="mic" aria-label="Hablar">🎤</button>
  <div class="row">
   <button class="btn ghost" id="listen">🔊 Escuchar</button>
+  <button class="btn ghost" id="slow">🐢 Despacio</button>
   <button class="btn ghost" id="hint">💡 Pista</button>
   <button class="btn ghost" id="skip">Siguiente ›</button>
  </div>
@@ -122,6 +124,33 @@ function profe(k,cls){const [de,es]=FB[k];$('bub').className='bub '+(cls||'');$(
  $('pf').src='profe_habla.png';$('pf').classList.add('talk');if(fbA)fbA.pause();fbA=new Audio('fb/'+k+'.mp3');
  return new Promise(r=>{fbA.onended=()=>{$('pf').classList.remove('talk');$('pf').src='profe_escucha.png';r()};fbA.onerror=()=>r();fbA.play().catch(()=>r())})}
 function wrongArticle(alts,w){if(!w.art)return false;const n=norm(w.word);return alts.some(h=>{const H=norm(h).split(' ');const i=H.indexOf(n.split(' ')[0]);return i>0&&['der','die','das','den','dem'].includes(H[i-1])&&H[i-1]!==norm(w.art)})}
+
+const TIP={"spst": ["Sp und St: wie „schp“ und „scht“!", "Ojo: cuando una sílaba empieza por «st» o «sp», suena «scht» y «schp», como cuando mandas callar: shhh. Y no pongas una «e» delante: no es «estadt», es «schtadt»."], "sv": ["Das S summt wie eine Biene.", "La S delante de vocal zumba como una abeja: zzzz. Deja la lengua detrás de los dientes de abajo y haz vibrar la garganta. No es la ese seca del español."], "z": ["Das Z klingt wie „ts“.", "La Z alemana suena «ts»: primero una te cortita y enseguida una ese, sin vocal en medio. Nunca como la zeta de «zapato»."], "h": ["Das H ist nur Luft.", "La H alemana no es muda, pero tampoco es una jota. Es solo aire, suave, como cuando echas el aliento para empañar un cristal."], "ue": ["Das Ü: „i“ sagen, Lippen rund.", "Para la Ü: di una «i» larga y, sin mover la lengua, pon los labios redondos, como para silbar."], "oe": ["Das Ö: „e“ sagen, Lippen rund.", "Para la Ö: di una «e» y, sin mover la lengua, redondea los labios como para decir «o»."], "sch": ["Sch klingt wie „shhh“.", "«Sch» suena como cuando pides silencio: shhh. Saca un poco los labios hacia fuera, redondos."], "chs": ["Chs klingt wie „ks“.", "Aquí «chs» suena «ks», como la equis de «taxi»."], "ich": ["Das weiche „ch“.", "Esta «ch» es suave: pon la lengua como para decir «i» y deja salir el aire por el centro. No la hagas con la garganta."], "ach": ["Das „ch“ hinten im Hals.", "Después de a, o, u, la «ch» se hace atrás, en la garganta, parecida a una jota española, pero más suave."], "w": ["Das W ist kein U.", "La W alemana no es una «u». Pon los dientes de arriba sobre el labio de abajo y haz vibrar: vvvv."], "j": ["Das J klingt wie ein kurzes „i“.", "La J alemana suena como una «i» muy breve, como al principio de «hierba». Nunca como una jota."], "eu": ["Eu und äu klingen wie „oi“.", "«Eu» y «äu» suenan «oi», como en «hoy»."], "ei": ["Ei klingt wie „ai“.", "«Ei» suena «ai», como en «hay». Y «ie» es una «i» larga."], "ie": ["Ie ist ein langes I.", "«Ie» es una sola «i», larga. No digas «i-e»."], "er": ["Am Ende: -er klingt wie „a“.", "Al final de la palabra, «-er» suena casi como una «a» suave. No hagas la erre."], "end": ["Am Ende wird es hart.", "Al final de la palabra, las letras d, b y g suenan como t, p y k."], "v": ["Das V klingt hier wie F.", "En esta palabra, la V alemana suena como una efe."], "r": ["Das R kommt aus dem Hals.", "La R alemana no es la erre española: se hace atrás, con la parte de atrás de la lengua, muy suave."], "gen": ["Hör gut zu und sprich langsam.", "Escúchalo despacio, fíjate en la sílaba fuerte y repítelo sílaba a sílaba."]};
+function tipsFor(w){const W=w.word.toLowerCase(),S=(w.syl||[]).map(x=>x.toLowerCase()),r=[];const add=k=>{if(!r.includes(k))r.push(k)};const V='aeiouäöüy';
+ if(S.some(x=>/^s[pt]/.test(x)))add('spst');
+ if(/^s[aeiouäöü]/.test(W)||S.slice(1).some((x,i)=>/^s[aeiouäöü]/.test(x)&&V.includes(S[i].slice(-1)))||/[aeiouäöü]s[aeiouäöü]/.test(W.replace(/ss/g,'')))add('sv');
+ if(W.includes('z'))add('z');
+ if(S.some(x=>/^h/.test(x)))add('h');
+ if(W.includes('ü'))add('ue');if(W.includes('ö'))add('oe');
+ if(W.includes('sch'))add('sch');
+ if(/chs/.test(W))add('chs');
+ const ch=W.replace(/sch/g,'§').replace(/chs/g,'¤');
+ if(/(au|[aou])ch/.test(ch))add('ach');
+ if(/[^aou§]ch/.test(ch.replace(/(au|[aou])ch/g,''))||/ig$/.test(W))add('ich');
+ if(W.includes('w'))add('w');
+ if(/^j/.test(W))add('j');
+ if(/eu|äu/.test(W))add('eu');
+ if(W.includes('ei'))add('ei');else if(W.includes('ie'))add('ie');
+ if(/er$/.test(W)&&!/ier$/.test(W))add('er');
+ if(/[^n][dbg]$/.test(W)&&!/ig$/.test(W))add('end');
+ if(/^(vor|ver|vat|vog|vie|vol)/.test(W)||/vater/.test(W))add('v');
+ if(/r/.test(W.replace(/er$/,'')))add('r');
+ add('gen');return r}
+function sylHTML(w){const S=w.syl||[w.word];return S.map((x,i)=>i===w.stress?`<b style="color:var(--o);font-size:1.15em">${esc(x.toUpperCase())}</b>`:esc(x)).join(' · ')}
+function say(de,es,file,cls){$('bub').className='bub '+(cls||'');$('bub').innerHTML=`<div class="de">${esc(de)}</div><div class="es">${esc(es)}</div>`;
+ $('pf').src='profe_habla.png';$('pf').classList.add('talk');if(fbA)fbA.pause();fbA=new Audio(file);
+ return new Promise(r=>{const e=()=>{$('pf').classList.remove('talk');$('pf').src='profe_escucha.png';r()};fbA.onended=e;fbA.onerror=e;fbA.play().catch(e)})}
+function playSlow(w){return new Promise(r=>{const a=new Audio(AUD+w.id+'.mp3');a.playbackRate=0.6;a.preservesPitch=true;a.onended=r;a.onerror=r;a.play().catch(r)})}
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 
 function renderHome(){
@@ -148,7 +177,7 @@ function card(){
   $('sent').innerHTML=isNoun(w)?'':esc(w.sent);
   $('ans').innerHTML='';$('heard').textContent='';$('bub').className='bub';$('bub').innerHTML='<div class="de">'+(isNoun(w)?'Was ist das?':'Lies bitte vor.')+'</div><div class="es">'+(isNoun(w)?'¿Qué es esto? Dilo con el artículo.':'Lee la frase en voz alta.')+'</div>';$('fb').className='fb';$('fb').textContent='';
 }
-function reveal(){const w=queue[idx];$('ans').innerHTML=`<div class="w" style="color:var(--${w.art||'g'})">${esc(full(w))}</div><div class="es">${esc(w.es)} · «${esc(w.read)}»</div>`}
+function reveal(){const w=queue[idx];$('ans').innerHTML=`<div class="w" style="color:var(--${w.art||'g'})">${esc(full(w))}</div><div class="syl">${w.art?esc(w.art)+' ':''}${sylHTML(w)}</div><div class="es">${esc(w.es)} · «${esc(w.read)}»</div>`}
 function play(w,s){const a=new Audio(AUD+w.id+(s?'_s':'')+'.mp3');a.play().catch(()=>{})}
 function next(){idx++; if(idx>=queue.length) finish(); else card()}
 function finish(){
@@ -159,8 +188,11 @@ function finish(){
   $('again').style.display=fails.length?'':'none';show('fin');if(!fails.length){new Audio('fb/end.mp3').play().catch(()=>{})}
 }
 async function success(){const w=queue[idx];$('fb').className='fb ok';$('fb').textContent='✅';reveal();await profe(['ok1','ok2','ok3'][Math.floor(Math.random()*3)],'ok');setTimeout(next,500)}
-function wrong(heard,art){const w=queue[idx];if(!fails.includes(w))fails.push(w);$('fb').className='fb bad';$('fb').textContent='🔁';profe(art?'art':'no1','bad').then(()=>{if(!art)play(w,!isNoun(w))});
-  $('heard').textContent=heard?`He entendido: «${heard}». Inténtalo otra vez.`:'No te he entendido. Inténtalo otra vez.';setTimeout(()=>{$('fb').className='fb'},900)}
+function wrong(heard,art){const w=queue[idx];if(!fails.includes(w))fails.push(w);$('fb').className='fb bad';$('fb').textContent='🔁';
+  $('heard').textContent=heard?`He entendido: «${heard}». Inténtalo otra vez.`:'No te he entendido. Inténtalo otra vez.';setTimeout(()=>{$('fb').className='fb'},900);
+  if(art){profe('art','bad');return}
+  const L=tipsFor(w);w._t=(w._t||0);const k=L[Math.min(w._t,L.length-1)];w._t++;
+  reveal();say(TIP[k][0],TIP[k][1],'fb/t_'+k+'.mp3','bad').then(()=>playSlow(w)).then(()=>{if(!isNoun(w))play(w,true)})}
 
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function listen(){
@@ -174,6 +206,7 @@ function listen(){
 }
 $('mic').onclick=listen;
 $('listen').onclick=()=>{const w=queue[idx];reveal();play(w,!isNoun(w))};
+$('slow').onclick=()=>{const w=queue[idx];reveal();playSlow(w)};
 $('hint').onclick=()=>{const w=queue[idx];shownHint++;$('ans').innerHTML=shownHint===1?`<div class="es">${esc(w.es)}</div>`:`<div class="es">${esc(w.es)}</div><div class="w" style="font-size:22px">${esc((w.art?w.art+' ':'')+w.word[0])}…</div>`};
 $('skip').onclick=()=>{const w=queue[idx];if(!fails.includes(w))fails.push(w);next()};
 $('back').onclick=()=>{rec&&rec.abort();renderHome();show('home')};

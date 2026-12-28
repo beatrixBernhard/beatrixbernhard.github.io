@@ -110,6 +110,13 @@ nav .cta-s{min-height:42px;padding:0 16px;font-size:15px;border-radius:11px}
 .bk .au{display:inline-block;margin-top:14px;font-size:16px}
 .note{font-size:15px;color:var(--mute);margin-top:22px}
 /* cuadernos */
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.pk{background:var(--paper);border:2px solid var(--or);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.pk .n{display:inline-block;align-self:flex-start;background:var(--or);color:#fff;font-weight:700;font-size:14px;border-radius:30px;padding:3px 12px}
+.pk h3{margin:12px 0 6px}.pk p{margin:0 0 16px;color:var(--soft)}
+.pk .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pk s{color:var(--mute)}.pk .foot b{font-size:24px}
+@media(max-width:720px){.packs{grid-template-columns:minmax(0,1fr)}}
 .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
 .lvl{font-size:clamp(24px,2.4vw,30px);margin:48px 0 0}.lvl span{font-family:"Source Sans 3",sans-serif;font-size:17px;font-weight:600;color:var(--mute);letter-spacing:0}
 .cgrid{margin-top:20px!important}
@@ -265,7 +272,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  <h2>¿Qué necesitas?</h2>
  <ul class="plist">
   <li><a href="#libros"><h3>Un libro con todo el examen</h3><p>Alemán B1 y B2 en Amazon, en papel o Kindle. Todas las partes del examen y audios gratis.</p><span class="pr">desde 9,99 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-  <li><a href="#cuadernos"><h3>Practicar una parte concreta</h3><p>Cuadernos en PDF de B1 y B2: escritura, gramática, lectura, audición o prueba oral. Los descargas al momento.</p><span class="pr">desde 7,90 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  <li><a href="#cuadernos"><h3>Practicar una parte concreta</h3><p>Cuadernos en PDF de B1 y B2, sueltos o en pack con todo el nivel: escritura, gramática, lectura, audición y prueba oral. Los descargas al momento.</p><span class="pr">desde 7,90 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
   <li><a href="#clases"><h3>Clases conmigo</h3><p>Clases individuales por Zoom de 50 minutos, con material adaptado a tu examen y a tu trabajo.</p><span class="pr">32 € la clase <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
   <li><a href="#desdecero"><h3>Empezar desde cero</h3><p>La serie «Ankommen» (A1): vídeos gratis en YouTube y un cuaderno por capítulo.</p><span class="pr">vídeos gratis <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
  </ul>
@@ -293,7 +300,12 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 
 <section class="band tint" id="cuadernos"><div class="wrap">
  <h2>Cuadernos por partes del examen</h2>
- <p class="intro">¿Solo te cuesta una parte? Cada cuaderno es un PDF centrado en una parte del examen, con tiempo recomendado y soluciones explicadas en español. Descarga inmediata.</p>
+ <p class="intro">Cada cuaderno es un PDF centrado en una parte del examen, con tiempo recomendado y soluciones explicadas en español. Puedes comprar solo la parte que te cuesta o todo el nivel en un pack. Descarga inmediata.</p>
+ <h3 class="lvl">Packs: todo el nivel a mitad de precio</h3>
+ <div class="packs">
+  <article class="pk"><span class="n">Pack B1 · ahorra más de 20 €</span><h3>Los 5 cuadernos B1</h3><p>E-mail, gramática y vocabulario, comprensión lectora, comprensión auditiva con 18 audios y prueba oral. Todas las partes del examen en un solo pack.</p><div class="foot"><span><s>43,50 €</s> <b>19,90 €</b></span><a class="btn b1" href="https://go.hotmart.com/J109240325U?dp=1">Comprar el pack B1</a></div></article>
+  <article class="pk"><span class="n">Pack B2 · ahorra más de 25 €</span><h3>Los 6 cuadernos B2 + bonus</h3><p>Carta de queja, petición de información, Sprachbausteine, comprensión lectora, comprensión auditiva con 18 audios y prueba oral con 2 vídeos. De regalo, el Cuaderno 6.1 de entrenamiento extra.</p><div class="foot"><span><s>51,40 €</s> <b>24,90 €</b></span><a class="btn b1" href="https://go.hotmart.com/R109241223C?dp=1">Comprar el pack B2</a></div></article>
+ </div>
  <h3 class="lvl">Nivel B1</h3>
  <div class="cgrid" id="booksb1"></div>
  <h3 class="lvl">Nivel B2 <span>· cada cuaderno tiene un ejercicio gratis para probar</span></h3>

@@ -82,6 +82,8 @@ nav .cta-s{min-height:42px;padding:0 16px;font-size:15px;border-radius:11px}
 .hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:800;letter-spacing:-.035em}
 .hero h1 em{font-style:normal;color:var(--or)}
 .lead{font-size:clamp(19px,1.8vw,22px);color:var(--soft);margin:22px 0 30px;max-width:30em}
+.sub{font-family:Outfit,system-ui,sans-serif;font-weight:700;font-size:clamp(21px,2.1vw,27px);line-height:1.25;margin:22px 0 0}
+.sub+.lead{margin-top:12px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--soft);font-size:16px;font-weight:600}
 .trust span{display:flex;align-items:center;gap:8px}
@@ -229,7 +231,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 @media(max-width:760px){
  nav a.l,nav .cta-s{display:none}nav .wrap{flex-wrap:nowrap}nav.open .wrap{flex-wrap:wrap}.menu-btn{display:block;order:2}nav .lang{order:1}
  nav.open a.l{display:block;order:3;flex:0 0 100%;padding:12px 4px;border-top:1px solid var(--line);font-size:17px}
- .hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{display:contents}.hero h1{order:1}.photo{order:2;width:min(76%,320px)}.lead{order:3;margin:8px 0 0}.btns{order:4}.trust{order:5;margin:0 0 36px}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{display:contents}.hero .wrap{gap:20px}.hero h1{order:1}.sub{order:2;margin:0}.btns{order:3}.photo{order:4;margin-top:16px;width:min(76%,320px)}.lead,.sub+.lead{order:5;margin:8px 0 0}.trust{order:6;margin:0 0 36px}
  .tag{left:-10px;bottom:24px}
  .plist a{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 4px}
  .bk{grid-template-columns:110px minmax(0,1fr);gap:18px;padding:20px;align-items:start}
@@ -257,11 +259,12 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 
 <header class="hero band" id="inicio"><div class="wrap">
  <div class="txt">
-  <h1>Prepara tu examen con quien lo ha <em>corregido</em> durante años</h1>
+  <h1>Aprende alemán <em>practicando.</em> De A1 a C1.</h1>
+  <p class="sub">Prepara tu examen con quien lo ha corregido durante años</p>
   <p class="lead">Libros, cuadernos y clases para el examen B1 y B2 (telc, también útil para el Goethe). Ejercicios como en el examen real y cada solución explicada en español.</p>
   <div class="btns">
-   <a class="btn b1" href="#que-necesitas">¿Qué necesitas?</a>
-   <a class="btn b2" href="#muestra">Prueba un ejercicio gratis</a>
+   <a class="btn b1" href="ejercicios/">Practicar gratis</a>
+   <a class="btn b2" href="#simulacros">Preparar mi examen</a>
   </div>
   <div class="trust">
    <span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e8601a"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Examinadora desde 2009</span>
@@ -275,17 +278,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  </div>
 </div></header>
 
-<section class="band paths" id="que-necesitas"><div class="wrap">
- <h2>¿Qué necesitas?</h2>
- <ul class="plist">
-  <li><a href="#libros"><h3>Un libro con todo el examen</h3><p>Preparación del examen B1 y B2 y gramática B2 «Deutsch in Farben» en Amazon, en papel o Kindle, con audios gratis.</p><span class="pr">desde 9,99 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-  <li><a href="#cuadernos"><h3>Practicar una parte concreta</h3><p>Cuadernos en PDF de B1 y B2, sueltos o en pack con todo el nivel: escritura, gramática, lectura, audición y prueba oral. Los descargas al momento.</p><span class="pr">desde 7,90 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-  <li><a href="#clases"><h3>Clases conmigo</h3><p>Clases individuales por Zoom de 50 minutos, con material adaptado a tu examen y a tu trabajo.</p><span class="pr">32 € la clase <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-  <li><a href="#desdecero"><h3>Empezar desde cero</h3><p>La serie «Ankommen» (A1): vídeos gratis en YouTube y un cuaderno por capítulo.</p><span class="pr">vídeos gratis <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
- </ul>
-</div></section>
-
-<section class="band tint" id="simulacros"><div class="wrap">
+<section class="band white" id="simulacros"><div class="wrap">
  <h2>Simulacros de examen gratis</h2>
  <p>Haz un examen completo online, con audios y corrección al momento. Sin registrarte.</p>
  <ul class="plist">
@@ -357,11 +350,12 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  <p class="note">Precios con IVA incluido. Pago seguro en Hotmart. Preparación para el telc Deutsch, también útil para el Goethe. Material de preparación independiente.</p>
 </div></section>
 
-<section class="band" id="videos"><div class="wrap">
- <h2>Vídeos nuevos cada semana</h2>
- <p class="intro">Historias en alemán, pronunciación, frases para el trabajo y el médico, y todo lo que necesitas para vivir en Alemania o Suiza. Gratis en mi canal de YouTube.</p>
- <div class="vgrid" id="vlist"></div>
- <div class="vmore"><a class="btn b1" href="https://www.youtube.com/@BeatrixBernhard1494/videos">Ver todos en YouTube</a><a class="btn b2" href="https://www.youtube.com/@BeatrixBernhard1494?sub_confirmation=1">Suscribirme al canal</a></div>
+<section class="band" id="desdecero"><div class="wrap a1">
+ <div>
+  <h2>Alemán desde cero: la serie «Ankommen»</h2>
+  <p class="intro">Aprende con Marta, que llega a Alemania para trabajar. Cada capítulo es una situación real: el vídeo es gratis en YouTube y el cuaderno trae ejercicios, gramática en español y todas las soluciones.</p>
+ </div>
+ <div id="a1books" class="a1list"></div>
 </div></section>
 
 <section class="band white" id="muestra"><div class="wrap sample">
@@ -377,12 +371,44 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
  </div>
 </div></section>
 
-<section class="band" id="desdecero"><div class="wrap a1">
- <div>
-  <h2>Alemán desde cero: la serie «Ankommen»</h2>
-  <p class="intro">Aprende con Marta, que llega a Alemania para trabajar. Cada capítulo es una situación real: el vídeo es gratis en YouTube y el cuaderno trae ejercicios, gramática en español y todas las soluciones.</p>
+<section class="band" id="videos"><div class="wrap">
+ <h2>Vídeos nuevos cada semana</h2>
+ <p class="intro">Historias en alemán, pronunciación, frases para el trabajo y el médico, y todo lo que necesitas para vivir en Alemania o Suiza. Gratis en mi canal de YouTube.</p>
+ <div class="vgrid" id="vlist"></div>
+ <div class="vmore"><a class="btn b1" href="https://www.youtube.com/@BeatrixBernhard1494/videos">Ver todos en YouTube</a><a class="btn b2" href="https://www.youtube.com/@BeatrixBernhard1494?sub_confirmation=1">Suscribirme al canal</a></div>
+</div></section>
+
+<section class="band paths" id="que-necesitas"><div class="wrap">
+ <h2>¿Qué necesitas?</h2>
+ <ul class="plist">
+  <li><a href="#libros"><h3>Un libro con todo el examen</h3><p>Preparación del examen B1 y B2 y gramática B2 «Deutsch in Farben» en Amazon, en papel o Kindle, con audios gratis.</p><span class="pr">desde 9,99 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  <li><a href="#cuadernos"><h3>Practicar una parte concreta</h3><p>Cuadernos en PDF de B1 y B2, sueltos o en pack con todo el nivel: escritura, gramática, lectura, audición y prueba oral. Los descargas al momento.</p><span class="pr">desde 7,90 € <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  <li><a href="#clases"><h3>Clases conmigo</h3><p>Clases individuales por Zoom de 50 minutos, con material adaptado a tu examen y a tu trabajo.</p><span class="pr">32 € la clase <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  <li><a href="#desdecero"><h3>Empezar desde cero</h3><p>La serie «Ankommen» (A1): vídeos gratis en YouTube y un cuaderno por capítulo.</p><span class="pr">vídeos gratis <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+ </ul>
+</div></section>
+
+<section class="band" id="paises"><div class="wrap">
+ <h2>¿Vives en Suiza, Alemania o Austria?</h2>
+ <p class="intro">Muchos de mis alumnos ya viven en un país de habla alemana y necesitan el alemán para su permiso, su trabajo o su día a día. Preparo cada examen según lo que se pide en tu país.</p>
+ <div class="land">
+  <article><h3>Suiza</h3><p>Examen fide para el permiso de residencia y la nacionalidad. Y alemán para el trabajo y el día a día con el suizo alemán.</p></article>
+  <article><h3>Alemania</h3><p>Exámenes B1 y B2 para la nacionalidad, el trabajo, el reconocimiento de tu título o la universidad.</p></article>
+  <article><h3>Austria</h3><p>Exámenes B1 y B2 para la residencia, el trabajo y los estudios, con las expresiones propias del alemán de Austria.</p></article>
  </div>
- <div id="a1books" class="a1list"></div>
+</div></section>
+
+<section class="band white" id="preguntas"><div class="wrap">
+ <h2>Preguntas frecuentes</h2>
+ <div class="faq">
+  <details><summary>¿Qué diferencia hay entre los libros y los cuadernos?</summary><p>Los libros de Amazon traen todas las partes del examen en un solo libro, en papel o Kindle. Los cuadernos son PDF de una sola parte del examen B1 o B2, para practicar a fondo lo que más te cuesta.</p></details>
+  <details><summary>¿Hay un pack con todos los cuadernos?</summary><p>Sí. El Pack B1 reúne los 5 cuadernos B1 por 19,90 € y el Pack B2 los 6 cuadernos B2 más un cuaderno de regalo por 24,90 €, con descarga inmediata.</p></details>
+  <details><summary>¿Las clases de alemán son online?</summary><p>Sí. Son clases individuales por Zoom, de 50 minutos, desde cualquier país.</p></details>
+  <details><summary>¿Das clases a principiantes?</summary><p>Sí. Doy clases desde cero (A1) y adapto el material a tu objetivo y a tu profesión.</p></details>
+  <details><summary>¿Qué exámenes de alemán preparas?</summary><p>Exámenes de alemán de nivel B1, B2 y C1, también el examen fide de Suiza: comprensión lectora y auditiva, gramática, expresión escrita y prueba oral.</p></details>
+  <details><summary>¿Puedo cambiar o cancelar una clase?</summary><p>Sí, sin coste hasta 12 horas antes de la clase. Si cancelas más tarde o no te conectas, la clase se cobra.</p></details>
+  <details><summary>¿En qué idioma se explica?</summary><p>Las explicaciones son en español y la práctica es en alemán. Soy alemana nativa y vivo en España.</p></details>
+ </div>
 </div></section>
 
 <section class="band tint" id="clases"><div class="wrap classes">
@@ -406,29 +432,6 @@ footer h3{color:#fff;font-size:20px;margin-bottom:10px}
    <div class="price best"><span class="badge">Ahorras 32 €</span><h3>Bono de 8 clases</h3><div class="amt">28 €<small> / clase</small></div><p>224 € en total. Para preparar tu examen de verdad.</p><a class="btn b1" href="https://buy.stripe.com/28E28q4fa3s611x2zG1RC00">Comprar bono</a></div>
   </div>
   <p class="terms">Pago seguro con tarjeta, Apple Pay o Google Pay. Después eliges tu hora en <a class="link" href="https://calendar.app.google/pwtDc7HwrnkagdA16">mi calendario</a>. Cambios y cancelaciones sin coste hasta 12 horas antes; después, la clase se cobra.</p>
- </div>
-</div></section>
-
-<section class="band" id="paises"><div class="wrap">
- <h2>¿Vives en Suiza, Alemania o Austria?</h2>
- <p class="intro">Muchos de mis alumnos ya viven en un país de habla alemana y necesitan el alemán para su permiso, su trabajo o su día a día. Preparo cada examen según lo que se pide en tu país.</p>
- <div class="land">
-  <article><h3>Suiza</h3><p>Examen fide para el permiso de residencia y la nacionalidad. Y alemán para el trabajo y el día a día con el suizo alemán.</p></article>
-  <article><h3>Alemania</h3><p>Exámenes B1 y B2 para la nacionalidad, el trabajo, el reconocimiento de tu título o la universidad.</p></article>
-  <article><h3>Austria</h3><p>Exámenes B1 y B2 para la residencia, el trabajo y los estudios, con las expresiones propias del alemán de Austria.</p></article>
- </div>
-</div></section>
-
-<section class="band white" id="preguntas"><div class="wrap">
- <h2>Preguntas frecuentes</h2>
- <div class="faq">
-  <details><summary>¿Qué diferencia hay entre los libros y los cuadernos?</summary><p>Los libros de Amazon traen todas las partes del examen en un solo libro, en papel o Kindle. Los cuadernos son PDF de una sola parte del examen B1 o B2, para practicar a fondo lo que más te cuesta.</p></details>
-  <details><summary>¿Hay un pack con todos los cuadernos?</summary><p>Sí. El Pack B1 reúne los 5 cuadernos B1 por 19,90 € y el Pack B2 los 6 cuadernos B2 más un cuaderno de regalo por 24,90 €, con descarga inmediata.</p></details>
-  <details><summary>¿Las clases de alemán son online?</summary><p>Sí. Son clases individuales por Zoom, de 50 minutos, desde cualquier país.</p></details>
-  <details><summary>¿Das clases a principiantes?</summary><p>Sí. Doy clases desde cero (A1) y adapto el material a tu objetivo y a tu profesión.</p></details>
-  <details><summary>¿Qué exámenes de alemán preparas?</summary><p>Exámenes de alemán de nivel B1, B2 y C1, también el examen fide de Suiza: comprensión lectora y auditiva, gramática, expresión escrita y prueba oral.</p></details>
-  <details><summary>¿Puedo cambiar o cancelar una clase?</summary><p>Sí, sin coste hasta 12 horas antes de la clase. Si cancelas más tarde o no te conectas, la clase se cobra.</p></details>
-  <details><summary>¿En qué idioma se explica?</summary><p>Las explicaciones son en español y la práctica es en alemán. Soy alemana nativa y vivo en España.</p></details>
  </div>
 </div></section>
 

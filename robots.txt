@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://beatrixbernhard.github.io/sitemap.xml
+Sitemap: https://beatrixbernhard.com/sitemap.xml

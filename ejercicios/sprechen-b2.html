@@ -2,10 +2,10 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prueba oral B2 de alemán: simulador gratis de la Präsentation (Teil 1)</title>
 <meta name="description" content="Simula gratis la prueba oral del examen de alemán B2: presentación personal, Teil 1 (hablar de un libro, una película, un viaje o un evento), preguntas del compañero, grabación y autoevaluación con los 4 criterios.">
-<link rel="canonical" href="https://beatrixbernhard.github.io/ejercicios/sprechen-b2.html">
+<link rel="canonical" href="https://beatrixbernhard.com/ejercicios/sprechen-b2.html">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"Simulador de la prueba oral B2 de alemán (Teil 1)","description":"Simulación de la presentación personal y la Teil 1 de la prueba oral B2 de alemán, con grabación, Redemittel, modelo y autoevaluación.","inLanguage":["de","es"],"educationalLevel":"B2","learningResourceType":"Ejercicio","isAccessibleForFree":true,"author":{"@type":"Person","name":"Beatrix Bernhard"},"url":"https://beatrixbernhard.github.io/ejercicios/sprechen-b2.html"}
+{"@context":"https://schema.org","@type":"LearningResource","name":"Simulador de la prueba oral B2 de alemán (Teil 1)","description":"Simulación de la presentación personal y la Teil 1 de la prueba oral B2 de alemán, con grabación, Redemittel, modelo y autoevaluación.","inLanguage":["de","es"],"educationalLevel":"B2","learningResourceType":"Ejercicio","isAccessibleForFree":true,"author":{"@type":"Person","name":"Beatrix Bernhard"},"url":"https://beatrixbernhard.com/ejercicios/sprechen-b2.html"}
 </script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#18120f);--ink:light-dark(#1f1a17,#f6efe9);--soft:light-dark(#5b524c,#c9bdb3);--or:#F26A1B;--or2:light-dark(#c9500c,#ff8a47);--line:light-dark(#eadfd6,#3a302a);--tint:light-dark(#FFE6D6,#2a1d15);--card:light-dark(#fff7f1,#221813);--ok:light-dark(#1f7a3f,#6fd39a);--okb:light-dark(#e8f6ed,#16301f);--no:light-dark(#c83a2a,#ff8577)}
@@ -203,7 +203,7 @@ $$('.rec-box').forEach(box=>{
   if(mr&&mr.state==='recording'){mr.stop();return;}
   if(!navigator.mediaDevices||!window.MediaRecorder){st.className='status warn';st.textContent='Tu navegador no permite grabar. Prueba con Chrome, Edge o Safari actualizados.';return;}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){st.className='status warn';const n=e&&e.name;
-   st.innerHTML=(window.top!==window.self)?'Estás viendo la página dentro de otra web y ahí el micrófono está bloqueado. <a href="https://beatrixbernhard.github.io/ejercicios/sprechen-b2.html" target="_blank" rel="noopener">Ábrela aquí directamente</a>.'
+   st.innerHTML=(window.top!==window.self)?'Estás viendo la página dentro de otra web y ahí el micrófono está bloqueado. <a href="https://beatrixbernhard.com/ejercicios/sprechen-b2.html" target="_blank" rel="noopener">Ábrela aquí directamente</a>.'
    :n==='NotFoundError'?'No se ha encontrado ningún micrófono. Conecta uno o usa el móvil.'
    :n==='NotReadableError'?'El micrófono está ocupado por otra aplicación (Zoom, WhatsApp…). Ciérrala y vuelve a intentarlo.'
    :'El navegador no tiene permiso para usar el micrófono. Pulsa el icono a la izquierda de la dirección web, pon «Micrófono: Permitir» y recarga la página. En Mac revisa también Ajustes del Sistema › Privacidad y seguridad › Micrófono.';return;}

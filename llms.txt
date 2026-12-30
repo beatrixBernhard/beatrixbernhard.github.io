@@ -19,6 +19,8 @@
 - [Mini simulacro de lectura C1 (Lesen)](https://beatrixbernhard.com/ejercicios/lesen-c1.html): Tres partes en formato tipo Goethe C1: 22 preguntas con cada solución explicada en español.
 - [Texto con huecos C1 (Sprachbausteine)](https://beatrixbernhard.com/ejercicios/sprachbausteine-c1.html): Un texto con 22 huecos en formato tipo telc C1: conectores, preposiciones y expresiones fijas.
 - [Gramática C1 con 25 ejercicios (Grammatik)](https://beatrixbernhard.com/ejercicios/gramatica-c1.html): Participios, estilo indirecto, nominalización, conectores y modales subjetivos, con la regla y las soluciones explicadas.
+- [Expresión escrita C1 (Schreiben)](https://beatrixbernhard.com/ejercicios/schreiben-c1.html): Dos tareas paso a paso en formato tipo Goethe C1: frases útiles, contador de palabras y textos modelo.
+- [Expresión oral C1 (Sprechen)](https://beatrixbernhard.com/ejercicios/sprechen-c1.html): Presentación y discusión en formato tipo Goethe C1, con frases para memorizar, cronómetro y modelos.
 - [Simulación de la prueba oral B2](https://beatrixbernhard.com/ejercicios/sprechen-b2.html)
 - [Vocabulario alemán A1 por temas con audio](https://beatrixbernhard.com/a1/)
 - [Vídeos en YouTube](https://www.youtube.com/@BeatrixBernhard1494)
